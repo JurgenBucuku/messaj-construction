@@ -17,30 +17,6 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/residenc
   };
 }
 
-type Pt = [number, number];
-
-/** Convex outline of all floor polygons of a facade drawing: the building as one polygon. */
-function outline(facade: PublishedAsset): string {
-  // Points are fractions of the picture (0..1).
-  const pts: Pt[] = facade.regions
-    ? Object.values(facade.regions).flatMap((r) => r.points as Pt[])
-    : Object.values(facade.polygons).flat();
-  const sorted = [...pts].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-  if (sorted.length < 3) return "";
-  const cross = (o: Pt, a: Pt, b: Pt) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
-  const half = (list: Pt[]) => {
-    const h: Pt[] = [];
-    for (const p of list) {
-      while (h.length >= 2 && cross(h[h.length - 2], h[h.length - 1], p) <= 0) h.pop();
-      h.push(p);
-    }
-    h.pop();
-    return h;
-  };
-  const hull = [...half(sorted), ...half([...sorted].reverse())];
-  return hull.map(([x, y]) => `${x * facade.width},${y * facade.height}`).join(" ");
-}
-
 /** Every building of every project, in the same full-screen style as the building explorer. */
 export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/residences">) {
   const { locale } = await params;
@@ -70,7 +46,6 @@ export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/
         building: localized(b.name, locale) || b.code,
         place: [p.city, p.completion_label].filter(Boolean).join(" · "),
         floors,
-        view: facade ? { w: facade.width, h: facade.height, outline: outline(facade) } : null,
       };
     }),
   );
@@ -84,8 +59,8 @@ export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/
       )}
       <header className="xa-head">
         <Link href="/" className="xa-brand">
-          <BrandMark on="dark" className="size-14" />
-          <b>Messaj Construction</b>
+          <BrandMark on="dark" className="size-[72px]" />
+          <b><strong>MESSAJ</strong> Construction</b>
         </Link>
         <nav className="xa-nav">
           <Link href="/apartments">{t("nav.finder")}</Link>
@@ -109,16 +84,6 @@ export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/
                 {c.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={c.image} alt={`${c.project} · ${c.building}`} loading="lazy" />
-                )}
-                {c.view?.outline && (
-                  <svg
-                    className="xa-poly"
-                    viewBox={`0 0 ${c.view.w} ${c.view.h}`}
-                    preserveAspectRatio="xMidYMid slice"
-                    aria-hidden
-                  >
-                    <polygon points={c.view.outline} />
-                  </svg>
                 )}
                 <span className="xa-info">
                   <small>{c.project}</small>
