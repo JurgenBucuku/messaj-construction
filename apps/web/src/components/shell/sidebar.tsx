@@ -52,7 +52,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("app");
   return (
     <div className={cn("flex items-center gap-3", compact ? "justify-center" : "px-2")}>
-      <BrandMark className="size-10" />
+      <BrandMark on="dark" className="size-10" />
       <div className={cn("leading-tight", compact && "sr-only")}>
         <strong className="font-display block text-[21px] font-semibold text-white">Messaj Construction</strong>
         <small className="block text-[9.5px] font-semibold tracking-[0.18em] text-[#8fb3c2] uppercase">

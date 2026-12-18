@@ -387,7 +387,7 @@ export function ExploreScene({
           </button>
         )}
         <Link href="/" className={s.brand} hidden={walk}>
-          <BrandMark className="size-10" />
+          <BrandMark on="dark" className="size-10" />
           <span>
             <b>Messaj Construction</b>
             <small>Residence</small>
