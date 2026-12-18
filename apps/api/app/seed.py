@@ -1068,21 +1068,21 @@ def seed_portal(db: Session) -> None:
 # Real photographs used as the facade of the first building of each demo project. The quad is the
 # building face in photo pixels: (top-left, top-right, bottom-right, bottom-left). Floor bands are
 # interpolated between the left and right edges, so they are approximate (illustrative).
-PHOTO_FACADES: dict[str, list[tuple[str, list[tuple[float, float]]]]] = {
+PHOTO_FACADES: dict[str, list[tuple[str, list[tuple[float, float]], tuple[int, int]]]] = {
     "OBR": [
-        ("obr.webp", [(240, 570), (578, 570), (520, 1100), (135, 1120)]),
-        ("obr-2.webp", [(10, 200), (1270, 480), (1285, 1090), (10, 1090)]),
+        ("obr.webp", [(240, 570), (578, 570), (520, 1100), (135, 1120)], (1920, 1280)),
+        ("obr-2.webp", [(10, 200), (1270, 480), (1285, 1090), (10, 1090)], (2212, 1659)),
     ],
     "GPK": [
-        ("gpk.webp", [(541, 150), (1040, 150), (1070, 780), (535, 780)]),
-        ("gpk-2.webp", [(975, 250), (1770, 250), (1770, 1026), (975, 1026)]),
+        ("gpk.webp", [(541, 150), (1040, 150), (1070, 780), (535, 780)], (1920, 1280)),
+        ("gpk-2.webp", [(975, 250), (1770, 250), (1770, 1026), (975, 1026)], (1920, 1026)),
     ],
-    "CTG": [("ctg.webp", [(100, 900), (1100, 880), (1100, 1536), (0, 1536)])],
+    "CTG": [("ctg.webp", [(100, 900), (1100, 880), (1100, 1536), (0, 1536)], (2048, 1536))],
 }
 
 
 def _photo_bands(
-    quad: list[tuple[float, float]], levels: list[int]
+    quad: list[tuple[float, float]], levels: list[int], size: tuple[int, int]
 ) -> dict[int, list[list[float]]]:
     """One polygon per floor level (lowest level at the bottom of the quad)."""
     (tlx, tly), (trx, try_), (brx, bry), (blx, bly) = quad
@@ -1098,7 +1098,10 @@ def _photo_bands(
     for i, lv in enumerate(levels):  # i = 0 is the lowest floor
         top_l, top_r = at((n - i - 1) / n)
         bot_l, bot_r = at((n - i) / n)
-        out[lv] = [top_l, top_r, bot_r, bot_l]
+        out[lv] = [
+            [round(min(max(x / size[0], 0.0), 1.0), 4), round(min(max(y / size[1], 0.0), 1.0), 4)]
+            for x, y in (top_l, top_r, bot_r, bot_l)
+        ]
     return out
 
 
@@ -1248,7 +1251,7 @@ def seed_architecture(db: Session) -> None:
                         f"{project.code}-{b.code}-facade.webp",
                         polygons={
                             str(by_level[lv].id): pts
-                            for lv, pts in _photo_bands(spec[idx][1], levels).items()
+                            for lv, pts in _photo_bands(spec[idx][1], levels, spec[idx][2]).items()
                         },
                     )
                 else:

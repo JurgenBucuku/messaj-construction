@@ -387,10 +387,9 @@ export function ExploreScene({
           </button>
         )}
         <Link href="/" className={s.brand} hidden={walk}>
-          <BrandMark on="dark" className="size-10" />
+          <BrandMark on="dark" className="size-14" />
           <span>
             <b>Messaj Construction</b>
-            <small>Residence</small>
           </span>
         </Link>
         <div className={`${s.pill} ${s.modes}`} role="group" aria-label={t("lighting")}>

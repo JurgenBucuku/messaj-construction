@@ -32,7 +32,7 @@
   padding: 1.6rem clamp(1.2rem, 4vw, 3rem);
 }
 .xa-brand { display: flex; align-items: center; gap: 0.9rem; }
-.xa-brand b { display: block; font-family: var(--serif); font-size: 1.6rem; font-weight: 500; }
+.xa-brand b { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 500; line-height: 1; }
 .xa-brand small { display: block; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--ink-2); }
 .xa-nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.9rem; font-weight: 600; }
 .xa-nav a:hover { color: var(--accent); }
@@ -73,3 +73,18 @@
 .xa-info strong { font-family: var(--serif); font-size: 2rem; font-weight: 400; }
 .xa-info em { font-style: normal; font-size: 0.85rem; color: var(--ink-2); }
 .xa-open { margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; }
+.xa-poly { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.xa-poly polygon {
+  fill: rgb(232 196 138 / 0);
+  stroke: rgb(255 236 200 / 0.55);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+  vector-effect: non-scaling-stroke;
+  transition: fill 0.3s, stroke 0.3s;
+}
+.xa-card:hover .xa-poly polygon,
+.xa-card:focus-visible .xa-poly polygon {
+  fill: rgb(232 196 138 / 0.32);
+  stroke: rgb(255 236 200 / 0.95);
+  stroke-dasharray: none;
+}
