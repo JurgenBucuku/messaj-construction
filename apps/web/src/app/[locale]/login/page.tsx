@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand-mark";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LocaleSwitcher } from "@/components/shell/locale-switcher";
@@ -31,11 +32,7 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
       <section className="bg-blueprint bg-glow relative flex flex-col px-6 py-8 sm:px-14 lg:px-20">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="grid size-11 place-items-center rounded-xl bg-[linear-gradient(145deg,#38d3b2,#087d74)] shadow-[0_10px_30px_rgb(10_143_128/0.4)]">
-              <svg viewBox="0 0 24 24" className="size-5 text-white" aria-hidden>
-                <path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z" fill="currentColor" />
-              </svg>
-            </div>
+            <BrandMark className="size-11" />
             <div className="leading-tight">
               <b className="font-display block text-2xl font-semibold">Messaj Construction</b>
               <span className="text-[10px] font-bold tracking-[0.18em] text-muted-foreground uppercase">

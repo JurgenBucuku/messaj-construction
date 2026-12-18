@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand-mark";
 import { LogOut } from "lucide-react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -44,11 +45,7 @@ export default async function PortalLayout({ children, params }: LayoutProps<"/[
       <header className="sticky top-0 z-30 border-b border-border/70 bg-background/85 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-6xl items-center gap-4 px-5 py-3 sm:px-8">
           <Link href="/" className="flex items-center gap-2.5" aria-label={t("portal.backToSite")}>
-            <span className="grid size-9 place-items-center rounded-lg bg-[linear-gradient(145deg,#38d3b2,#087d74)]">
-              <svg viewBox="0 0 24 24" className="size-4 text-white" aria-hidden>
-                <path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z" fill="currentColor" />
-              </svg>
-            </span>
+            <BrandMark className="size-9" />
             <span className="leading-tight">
               <b className="font-display block text-lg font-semibold tracking-wide">MESSAJ CONSTRUCTION</b>
               <small className="block text-[10.5px] font-bold tracking-[0.14em] text-muted-foreground uppercase">

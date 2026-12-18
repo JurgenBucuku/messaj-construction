@@ -1772,7 +1772,7 @@
       "allBuildings": "Të gjitha ndërtesat",
       "previous": "Ndërtesa e mëparshme",
       "next": "Ndërtesa tjetër",
-      "buildings": "Ndërtesat",
+      "buildings": "ndërtesa",
       "chooseFloor": "Zgjidh katin",
       "floor": "Kati",
       "summary": "{apartments, plural, one {# apartament} other {# apartamente}} · {floors, plural, one {# kat} other {# kate}}",
@@ -1804,7 +1804,11 @@
       "streetLevel": "Në nivel rruge",
       "backToBuildings": "Kthehu te objektet",
       "fullscreen": "Ekran i plotë",
-      "exitFullscreen": "Dil nga ekrani i plotë"
+      "exitFullscreen": "Dil nga ekrani i plotë",
+      "allKicker": "Messaj Construction",
+      "allTitle": "Të gjitha ndërtesat",
+      "allSub": "Zgjidh një ndërtesë për ta eksploruar kat pas kati.",
+      "open": "Eksploro"
     }
   },
   "auth": {

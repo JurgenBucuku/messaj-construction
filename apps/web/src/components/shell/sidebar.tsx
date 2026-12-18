@@ -1,4 +1,5 @@
 "use client";
+import { BrandMark } from "@/components/brand-mark";
 
 import {
   Building2,
@@ -51,11 +52,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
   const t = useTranslations("app");
   return (
     <div className={cn("flex items-center gap-3", compact ? "justify-center" : "px-2")}>
-      <div className="relative grid size-10 place-items-center rounded-xl bg-[linear-gradient(145deg,#38d3b2,#087d74)] shadow-[0_8px_24px_rgb(10_143_128/0.45)]">
-        <svg viewBox="0 0 24 24" className="size-5 text-white" aria-hidden>
-          <path d="M4 20V9l8-5 8 5v11h-5v-6H9v6z" fill="currentColor" />
-        </svg>
-      </div>
+      <BrandMark className="size-10" />
       <div className={cn("leading-tight", compact && "sr-only")}>
         <strong className="font-display block text-[21px] font-semibold text-white">Messaj Construction</strong>
         <small className="block text-[9.5px] font-semibold tracking-[0.18em] text-[#8fb3c2] uppercase">

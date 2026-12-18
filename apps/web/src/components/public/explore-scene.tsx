@@ -1,4 +1,5 @@
 "use client";
+import { BrandMark } from "@/components/brand-mark";
 import {
   useCallback,
   useEffect,
@@ -385,19 +386,8 @@ export function ExploreScene({
             <span>{t("backToBuildings")}</span>
           </button>
         )}
-        <Link href="/residences" className={s.brand} hidden={walk}>
-          <svg
-            className={s.mark}
-            viewBox="0 0 32 32"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.4"
-            aria-hidden
-          >
-            <path d="M6 27V11l10-6 10 6v16" />
-            <path d="M11 27v-9h10v9" />
-            <path d="M6 27h20" />
-          </svg>
+        <Link href="/" className={s.brand} hidden={walk}>
+          <BrandMark className="size-10" />
           <span>
             <b>Messaj Construction</b>
             <small>Residence</small>

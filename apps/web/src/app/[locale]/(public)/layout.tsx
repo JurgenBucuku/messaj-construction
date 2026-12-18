@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/brand-mark";
 import { FavoritesSync } from "@/components/public/unit-tools";
 import { logout } from "../login/actions";
 import { KeyRound, Menu, UserRound } from "lucide-react";
@@ -59,19 +60,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 sm:px-8">
           <Link href="/" className="flex items-center gap-3" aria-label="Messaj Construction">
-            {/* Thin-line mark, as on the full-screen explorer. */}
-            <svg
-              viewBox="0 0 32 32"
-              className="size-8 text-primary dark:text-secondary-foreground"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              aria-hidden
-            >
-              <path d="M6 27V11l10-6 10 6v16" />
-              <path d="M11 27v-9h10v9" />
-              <path d="M6 27h20" />
-            </svg>
+            <BrandMark className="size-9" />
             <b className="font-display text-[26px] leading-none font-normal">Messaj Construction</b>
           </Link>
           <span className="hairline-v hidden md:block" aria-hidden />

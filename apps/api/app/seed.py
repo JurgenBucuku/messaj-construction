@@ -1065,6 +1065,43 @@ def seed_portal(db: Session) -> None:
             print("portal: 3 sample customer requests (pending; inventory unchanged).")
 
 
+# Real photographs used as the facade of the first building of each demo project. The quad is the
+# building face in photo pixels: (top-left, top-right, bottom-right, bottom-left). Floor bands are
+# interpolated between the left and right edges, so they are approximate (illustrative).
+PHOTO_FACADES: dict[str, list[tuple[str, list[tuple[float, float]]]]] = {
+    "OBR": [
+        ("obr.webp", [(240, 570), (578, 570), (520, 1100), (135, 1120)]),
+        ("obr-2.webp", [(10, 200), (1270, 480), (1285, 1090), (10, 1090)]),
+    ],
+    "GPK": [
+        ("gpk.webp", [(541, 150), (1040, 150), (1070, 780), (535, 780)]),
+        ("gpk-2.webp", [(975, 250), (1770, 250), (1770, 1026), (975, 1026)]),
+    ],
+    "CTG": [("ctg.webp", [(100, 900), (1100, 880), (1100, 1536), (0, 1536)])],
+}
+
+
+def _photo_bands(
+    quad: list[tuple[float, float]], levels: list[int]
+) -> dict[int, list[list[float]]]:
+    """One polygon per floor level (lowest level at the bottom of the quad)."""
+    (tlx, tly), (trx, try_), (brx, bry), (blx, bly) = quad
+    n = max(len(levels), 1)
+
+    def at(t: float) -> tuple[list[float], list[float]]:  # t: 0 = top, 1 = bottom
+        return (
+            [round(tlx + (blx - tlx) * t, 1), round(tly + (bly - tly) * t, 1)],
+            [round(trx + (brx - trx) * t, 1), round(try_ + (bry - try_) * t, 1)],
+        )
+
+    out: dict[int, list[list[float]]] = {}
+    for i, lv in enumerate(levels):  # i = 0 is the lowest floor
+        top_l, top_r = at((n - i - 1) / n)
+        bot_l, bot_r = at((n - i) / n)
+        out[lv] = [top_l, top_r, bot_r, bot_l]
+    return out
+
+
 def _floor_title(level: int) -> str:
     if level == 0:
         return "Përdhe · Ground floor"
@@ -1198,16 +1235,33 @@ def seed_architecture(db: Session) -> None:
                     db.scalars(select(Floor).where(Floor.building_id == b.id).order_by(Floor.level))
                 )
                 by_level = {f.level: f for f in floors}
-                svg, polys, _w, _h = art.facade(
-                    list(by_level), pal, width=520 if b.code == buildings[0].code else 420
-                )
-                add(
-                    b,
-                    MediaKind.RENDER,
-                    svg,
-                    f"{project.code}-{b.code}-facade.svg",
-                    polygons={str(by_level[lv].id): pts for lv, pts in polys.items()},
-                )
+                spec = PHOTO_FACADES.get(project.code, [])
+                idx = buildings.index(b)
+                facade_photo = photos / spec[idx][0] if idx < len(spec) else None
+                if facade_photo is not None and facade_photo.exists():
+                    # Real photograph (see staging_media/CREDITS.md) with one band per floor.
+                    levels = sorted(lv for lv in by_level if lv >= 0)
+                    add(
+                        b,
+                        MediaKind.RENDER,
+                        facade_photo.read_bytes(),
+                        f"{project.code}-{b.code}-facade.webp",
+                        polygons={
+                            str(by_level[lv].id): pts
+                            for lv, pts in _photo_bands(spec[idx][1], levels).items()
+                        },
+                    )
+                else:
+                    svg, polys, _w, _h = art.facade(
+                        list(by_level), pal, width=520 if b.code == buildings[0].code else 420
+                    )
+                    add(
+                        b,
+                        MediaKind.RENDER,
+                        svg,
+                        f"{project.code}-{b.code}-facade.svg",
+                        polygons={str(by_level[lv].id): pts for lv, pts in polys.items()},
+                    )
                 for f in floors:
                     rows = db.execute(
                         select(Unit, Entrance.code)

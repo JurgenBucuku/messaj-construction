@@ -202,7 +202,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   return (
     <ExploreScene
       projectName={localized(p.name, locale)}
-      projectHref={`/residences/${p.slug}`}
+      projectHref="/residences"
       bookHref={`/contact?project=${encodeURIComponent(p.code)}&kind=VISIT`}
       phase={t(`phase.${p.status}`)}
       illustrative={illustrative}

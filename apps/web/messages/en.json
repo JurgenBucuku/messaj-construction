@@ -1772,7 +1772,7 @@
       "allBuildings": "All buildings",
       "previous": "Previous building",
       "next": "Next building",
-      "buildings": "Buildings",
+      "buildings": "buildings",
       "chooseFloor": "Choose a floor",
       "floor": "Floor",
       "summary": "{apartments, plural, one {# apartment} other {# apartments}} · {floors, plural, one {# floor} other {# floors}}",
@@ -1804,7 +1804,11 @@
       "streetLevel": "Street level",
       "backToBuildings": "Back to the buildings",
       "fullscreen": "Full screen",
-      "exitFullscreen": "Exit full screen"
+      "exitFullscreen": "Exit full screen",
+      "allKicker": "Messaj Construction",
+      "allTitle": "All buildings",
+      "allSub": "Pick a building to explore it floor by floor.",
+      "open": "Explore"
     }
   },
   "auth": {
