@@ -1,0 +1,56 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+3 0 obj
+<< /Length 1098 >>
+stream
+BT /F2 14 Tf 36.00 553.00 Td (Technical specification \(fictional\)) Tj ET
+BT /F1 8 Tf 36.00 539.00 Td (Liqeni Apartments \(fictional\)) Tj ET
+0.90 0.96 0.95 rg
+36.0 512.0 770.0 13.0 re f
+0 g
+BT /F2 7.5 Tf 38.00 515.00 Td (Item) Tj ET
+BT /F2 7.5 Tf 423.00 515.00 Td (Value) Tj ET
+BT /F1 7.5 Tf 38.00 500.00 Td (Structure) Tj ET
+BT /F1 7.5 Tf 423.00 500.00 Td (Fictional reinforced-concrete frame \(demo text, not a specification\)) Tj ET
+0.85 G 0.3 w 36.00 496.00 m 806.00 496.00 l S 0 G
+BT /F1 7.5 Tf 38.00 487.00 Td (Facade) Tj ET
+BT /F1 7.5 Tf 423.00 487.00 Td (Fictional ventilated facade \(demo text\)) Tj ET
+0.85 G 0.3 w 36.00 483.00 m 806.00 483.00 l S 0 G
+BT /F1 7.5 Tf 38.00 474.00 Td (Energy) Tj ET
+BT /F1 7.5 Tf 423.00 474.00 Td (Fictional ó to be replaced by the architect's documentation) Tj ET
+0.85 G 0.3 w 36.00 470.00 m 806.00 470.00 l S 0 G
+BT /F1 7.5 Tf 38.00 461.00 Td (Status) Tj ET
+BT /F1 7.5 Tf 423.00 461.00 Td (FICTIONAL DEMO DOCUMENT ó NOT A VERIFIED TECHNICAL SPECIFICATION) Tj ET
+0.85 G 0.3 w 36.00 457.00 m 806.00 457.00 l S 0 G
+BT /F1 7 Tf 766.00 20.00 Td (1 / 1) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Type /Page /Parent 5 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 1 0 R /F2 2 0 R >> >> /Contents 3 0 R >>
+endobj
+5 0 obj
+<< /Type /Pages /Kids [4 0 R] /Count 1 >>
+endobj
+6 0 obj
+<< /Type /Catalog /Pages 5 0 R >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000112 00000 n 
+0000000214 00000 n 
+0000001364 00000 n 
+0000001500 00000 n 
+0000001557 00000 n 
+trailer
+<< /Size 7 /Root 6 0 R >>
+startxref
+1606
+%%EOF

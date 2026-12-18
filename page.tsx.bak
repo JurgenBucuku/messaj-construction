@@ -1,0 +1,191 @@
+import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone, Search } from "lucide-react";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { ProjectGrid } from "@/components/public/project-grid";
+import { StatsBand } from "@/components/public/stats-band";
+import { buttonVariants } from "@/components/ui/button";
+import { assetImage, SITE_HERO_IMAGE } from "@/components/ui/layout";
+import { Link } from "@/i18n/navigation";
+import { publicApi, type PublicProject, type PublicStats } from "@/lib/public";
+import { siteCopy } from "@/lib/site";
+import { localized } from "@/lib/utils";
+import FinderPage from "./apartments/page";
+
+/**
+ * Public landing page (default entry point). Server-rendered from the read-only public
+ * API and the homepage CMS; projects, texts, media and statistics come from the ERP.
+ */
+export default async function LandingPage({ params, searchParams }: PageProps<"/[locale]">) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const sp = await searchParams;
+  const [t, projects, stats, site] = await Promise.all([
+    getTranslations("public"),
+    publicApi<PublicProject[]>("/projects"),
+    publicApi<PublicStats>("/stats"),
+    siteCopy(locale, sp.preview === "1"),
+  ]);
+  const { copy, preview } = site;
+  const list = projects ?? [];
+  const featuredList = list.filter((p) => p.is_featured);
+  const showcase = (featuredList.length ? featuredList : list).slice(0, 3);
+  const featured = showcase[0];
+  const heroImage = copy.hero_image_url || assetImage(featured?.cover_id) || SITE_HERO_IMAGE;
+  const heroIllustrative = !copy.hero_image_url && (!featured?.cover_id || featured.cover_illustrative);
+  const heroVideo = copy.hero_video_url || featured?.video_url || "";
+
+  return (
+    <>
+      {preview && (
+        <p role="status" className="bg-warning-soft px-5 py-3 text-center text-sm font-semibold text-warning">
+          {t("preview")}
+        </p>
+      )}
+      {/* ------------------------------------------------------------ hero */}
+      <section className="relative isolate flex min-h-[calc(100svh-61px)] items-end overflow-hidden bg-[#0f2a23] text-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={heroImage}
+          alt={featured ? localized(featured.name, locale) : t("hero.imageAlt")}
+          fetchPriority="high"
+          className="absolute inset-0 -z-20 size-full object-cover"
+        />
+        {heroVideo && (
+          // Muted, inline, never with sound; hidden for reduced-motion users (the image stays).
+          <video
+            src={heroVideo}
+            poster={heroImage}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden
+            className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
+          />
+        )}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(8_24_20/0.25)_0%,rgb(8_24_20/0.15)_40%,rgb(8_24_20/0.78)_100%)]" />
+        <div className="mx-auto w-full max-w-7xl px-5 pt-32 pb-16 sm:px-8 lg:pb-24">
+          <p className="text-xs font-semibold tracking-[0.24em] text-white/80 uppercase">
+            {t("hero.kicker")}
+          </p>
+          <h1 className="font-display mt-5 max-w-4xl text-5xl leading-[1.04] font-medium text-balance sm:text-7xl lg:text-[5.5rem]">
+            {copy.title || t("hero.title")}
+          </h1>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+            {copy.introduction || t("hero.body")}
+          </p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <Link href="/residences" className={buttonVariants({ size: "lg" })}>
+              {copy.explore_label || t("hero.explore")} <ArrowUpRight aria-hidden />
+            </Link>
+            <a
+              href="#find"
+              className="inline-flex h-11 items-center gap-2 rounded-md border border-white/55 px-6 font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              {copy.find_label || t("hero.find")} <Search className="size-4" aria-hidden />
+            </a>
+          </div>
+          {featured && (
+            <p className="mt-12 text-xs text-white/70">
+              {localized(featured.name, locale)}
+              {featured.city ? ` · ${featured.city}` : ""}
+              {heroIllustrative ? ` · ${t("detail.illustrativeShort")}` : ""}
+            </p>
+          )}
+        </div>
+      </section>
+
+      <StatsBand stats={stats} copy={copy} locale={locale} />
+
+      {/* ------------------------------------------------------------ projects */}
+      <section id="projects" className="mx-auto max-w-7xl scroll-mt-20 px-5 py-20 sm:px-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <p className="text-[11px] font-extrabold tracking-[0.2em] text-primary uppercase dark:text-secondary-foreground">
+              {t("projects.eyebrow")}
+            </p>
+            <h2 className="font-display mt-2 text-4xl font-medium sm:text-5xl">
+              {t("projects.featuredTitle")}
+            </h2>
+            <p className="mt-3 text-muted-foreground">{t("projects.subtitle")}</p>
+          </div>
+          <Link href="/residences" className={buttonVariants({ variant: "outline" })}>
+            {t("projects.all")} <ArrowRight aria-hidden />
+          </Link>
+        </div>
+        {projects ? (
+          <ProjectGrid projects={showcase} locale={locale} />
+        ) : (
+          <p className="mt-10 rounded-xl border border-border bg-muted/50 p-6 text-sm text-muted-foreground">
+            {t("unavailable")}
+          </p>
+        )}
+      </section>
+
+      <section id="find" className="scroll-mt-20 border-y border-border bg-muted/30">
+        <FinderPage params={Promise.resolve({ locale })} searchParams={Promise.resolve({})} embedded />
+      </section>
+
+      {/* ------------------------------------------------------------ about */}
+      <section id="about" className="scroll-mt-20 bg-nav text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#8fd8c6] uppercase">ATLAS</p>
+            <h2 className="font-display mt-2 text-4xl font-medium sm:text-5xl">{t("about.title")}</h2>
+          </div>
+          <div>
+            <p className="text-lg leading-relaxed text-white/80">{copy.about || t("about.body")}</p>
+            {copy.experience && <p className="mt-4 text-white/70">{copy.experience}</p>}
+            <Link
+              href="/about"
+              className="mt-8 inline-flex items-center gap-1.5 font-semibold text-[#8fd8c6] hover:underline"
+            >
+              {t("about.more")} <ArrowRight className="size-4" aria-hidden />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ------------------------------------------------------------ contact */}
+      <section className="mx-auto max-w-7xl px-5 py-20 sm:px-8">
+        <div className="flex flex-wrap items-center justify-between gap-8 border-t border-border pt-12">
+          <div className="max-w-xl">
+            <h2 className="font-display text-4xl font-medium">{t("contact.title")}</h2>
+            <p className="mt-3 text-muted-foreground">{copy.contact || t("contact.body")}</p>
+            <ul className="mt-5 grid gap-2 text-sm">
+              {copy.phone && (
+                <li className="flex items-center gap-2">
+                  <Phone className="size-4 text-primary" aria-hidden />
+                  <a href={`tel:${copy.phone.replace(/[^0-9+]/g, "")}`} className="hover:underline">
+                    {copy.phone}
+                  </a>
+                </li>
+              )}
+              {copy.email && (
+                <li className="flex items-center gap-2">
+                  <Mail className="size-4 text-primary" aria-hidden />
+                  <a href={`mailto:${copy.email}`} className="hover:underline">
+                    {copy.email}
+                  </a>
+                </li>
+              )}
+              {copy.office_address && (
+                <li className="flex items-center gap-2">
+                  <MapPin className="size-4 text-primary" aria-hidden /> {copy.office_address}
+                </li>
+              )}
+            </ul>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <Link href="/contact?kind=VISIT" className={buttonVariants({ size: "lg" })}>
+              {t("detail.bookVisit")} <ArrowRight aria-hidden />
+            </Link>
+            <Link href="/contact" className={buttonVariants({ variant: "outline", size: "lg" })}>
+              {t("contact.cta")}
+            </Link>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}

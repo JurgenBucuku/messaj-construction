@@ -1,0 +1,19 @@
+# Cloudflare Quick Tunnel in front of the local Atlas web container (http://web:3000).
+# Only the web app is exposed: the browser talks to Next.js, which calls the API server-side,
+# so the API (/docs), MinIO and the DB never get a public route.
+# Started/stopped by start.ps1 / stop.ps1 (manual, restart=no).
+name: atlas-devtunnel
+services:
+  tunnel:
+    image: cloudflare/cloudflared:latest@sha256:b94b96edf2c9c4360f8879c8580cfaa99077f19c849ec595ca2f711b27d4f344
+    restart: "no"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: [tunnel, --no-autoupdate, --protocol, http2, --url, "http://web:3000"]
+    networks: [dev]
+
+networks:
+  dev:
+    name: atlas_default
+    external: true

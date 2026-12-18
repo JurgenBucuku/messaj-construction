@@ -1,0 +1,13 @@
+# Architectural delivery standard
+
+Apply existing limits and validation in ../architectural-file-formats.md. Interactive facade: sanitized SVG or PNG/JPEG/WebP plus inventory polygons. Interactive floor and unit: SVG. Printable floor/unit, approved construction drawing, signed agreement and title certificate: PDF. Preserve DWG/DXF source and request architect-produced derivatives. Gallery: JPEG/PNG/WebP. Video: validated MP4 or approved HTTPS origin. Import: standardized XLSX; mapping: CSV/XLSX; template: DOCX. Existing raster-plan uploads and signed image scans remain valid historical assets.
+
+Retain a stable finite viewBox, common origin and orientation for every revision. Use closed non-self-intersecting outlines, floor/entrance codes and unique unit codes grouped in floor, units, labels and reference layers. Flatten transforms and curves to reviewed polygon geometry before matching. Strip scripts, DTDs, remote URLs, embedded code and external fonts. Benchmark dense drawings on a representative phone and desktop before setting vertex limits. Reject excessive dimensions under the existing decoded-pixel and byte caps.
+
+Studio imports explicit polygon identifiers such as `floor-1` and `unit-E-101`. Supported closed paths use absolute linear M/L/H/V/Z commands. The preview reports duplicate identifiers, unrecognized codes and unsupported outlines or transforms. Staff can correct the mapping and confirm the regions. The original SVG stays private. Each normalized region has its own UUID and refers to an inventory UUID. More than one disjoint region can map to the same entity. Adjacent polygons can share an edge. Publication requires valid geometry and full coverage or audited exclusions.
+
+Use names that identify the project, building, entrance, floor, unit, purpose and version where applicable. Example `OBR_B01_A_F03_A305_UNITPLAN_V02.pdf`. Store a stable drawing view code separately from its filename. Declare common-entrance drawings explicitly. A replacement requires an alignment check even when its pixel dimensions match.
+
+Select the document purpose on upload. An original architectural PDF for public use must be approved and linked to the exact version it documents. Construction attachments require a version-specific technical decision and named issue. The generated apartment presentation includes a marketing notice and uses approved inventory areas.
+
+Version 1 of the JSON configuration includes stable inventory codes, asset IDs and checksums, view keys, mapped regions and navigation relationships. Import resolves registered assets, previews conflicts and creates drafts after confirmation. Retain private source files and database backups separately.

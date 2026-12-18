@@ -1,0 +1,43 @@
+# Live-reload development: code changes apply WITHOUT restarting the containers, so nobody loses
+# work in progress (an open editor, an unsaved drawing, a logged-in session).
+#
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+#
+# - web: `next dev` on the mounted source (Fast Refresh keeps the state of open pages).
+# - api: uvicorn --reload on the mounted app code (a code change reloads the worker in a second).
+# Dependencies (package.json, pyproject.toml, a new migration) still need a rebuild or `alembic upgrade head`.
+services:
+  api:
+    command:
+      [
+        "sh",
+        "-c",
+        "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --reload --reload-dir /app/app",
+      ]
+    volumes:
+      - ./apps/api/app:/app/app
+      - ./apps/api/migrations:/app/migrations
+    environment:
+      WATCHFILES_FORCE_POLLING: "true" # bind mounts on Windows/macOS send no file events
+
+  web:
+    build:
+      context: ./apps/web
+      target: deps
+    working_dir: /app
+    user: root
+    command: ["sh", "-c", "npm ci --no-audit --no-fund && npx next dev -H 0.0.0.0 -p 3000"]
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+      PUBLIC_SITE_URL: ${PUBLIC_SITE_URL:-http://localhost:3410}
+      API_URL: http://api:8000/api/v1
+    volumes:
+      - ./apps/web:/app
+      - web_node_modules:/app/node_modules
+      - web_next:/app/.next
+
+volumes:
+  web_node_modules:
+  web_next:

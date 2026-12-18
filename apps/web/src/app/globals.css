@@ -1,0 +1,336 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by data-theme on <html> (set before paint by ThemeScript). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Design tokens. Brand values come from the client's HTML prototype (Atlas teal + navy).
+ * Every component uses the semantic tokens below, so both themes stay in sync.
+ * Chart/status hues are the validated categorical slots (CVD-checked for both surfaces).
+ */
+:root {
+  color-scheme: light;
+  --nav: #111f30;
+  --nav-2: #172b3c;
+  --teal: #087f73;
+  --teal-dark: #05685e;
+
+  --background: #f4f6f7;
+  --foreground: #172a38;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --elevated: #ffffff;
+  --primary: var(--teal);
+  --primary-hover: var(--teal-dark);
+  --primary-foreground: #ffffff;
+  --secondary: #e9f7f2;
+  --secondary-foreground: #04695e;
+  --muted: #eef2f4;
+  --muted-foreground: #586a77;
+  --accent: #e9f7f2;
+  --accent-foreground: #04695e;
+  --destructive: #b4413a;
+  --destructive-soft: #fdeceb;
+  --warning: #9a6200;
+  --warning-soft: #fff4dc;
+  --success: #0d7a56;
+  --success-soft: #e4f6ee;
+  --info: #22609f;
+  --info-soft: #e7f0fb;
+  --border: #e1e8ec;
+  --input: #d3dde2;
+  --ring: #0a8f80;
+  --shadow: 0 1px 2px rgb(16 36 51 / 0.06), 0 8px 24px rgb(16 36 51 / 0.05);
+
+  /* Validated status/series slots (light surface) */
+  --status-available: #1baf7a;
+  --status-reserved: #eda100;
+  --status-contracted: #2a78d6;
+  --status-sold: #eb6834;
+  --status-blocked: #9aa6ae;
+  --status-clearing: #8b5cf6;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+
+  --radius: 14px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0a131b;
+  --foreground: #e4edf2;
+  --card: #111e29;
+  --elevated: #162532;
+  --primary: #0b8d7f;
+  --primary-hover: #0aa090;
+  --secondary: #12302d;
+  --secondary-foreground: #78e6d3;
+  --muted: #172633;
+  --muted-foreground: #9aadb9;
+  --accent: #12302d;
+  --accent-foreground: #78e6d3;
+  --destructive: #f08c86;
+  --destructive-soft: #3a1b1d;
+  --warning: #f0c46f;
+  --warning-soft: #33280f;
+  --success: #5fd7a8;
+  --success-soft: #0f3328;
+  --info: #92bcf0;
+  --info-soft: #142842;
+  --border: #22323e;
+  --input: #2c3e4b;
+  --ring: #5fe0cb;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 26px rgb(0 0 0 / 0.25);
+
+  --status-available: #199e70;
+  --status-reserved: #c98500;
+  --status-contracted: #3987e5;
+  --status-sold: #d95926;
+  --status-blocked: #6b7c88;
+  --status-clearing: #9d74f7;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-elevated: var(--elevated);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-soft: var(--destructive-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-nav: var(--nav);
+  --color-nav-2: var(--nav-2);
+  --color-status-available: var(--status-available);
+  --color-status-reserved: var(--status-reserved);
+  --color-status-contracted: var(--status-contracted);
+  --color-status-sold: var(--status-sold);
+  --color-status-blocked: var(--status-blocked);
+  --color-status-clearing: var(--status-clearing);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-sm: calc(var(--radius) - 6px);
+  --shadow-card: var(--shadow);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  --color-bronze: var(--bronze);
+  --color-bronze-soft: var(--bronze-soft);
+}
+
+:root {
+  --bronze: #9a6b2f;
+  --bronze-soft: #f6ecdf;
+  --grid-line: rgb(8 127 115 / 0.07);
+  --glow: rgb(10 143 128 / 0.18);
+}
+[data-theme="dark"] {
+  --bronze: #e0b073;
+  --bronze-soft: #2c2216;
+  --grid-line: rgb(120 230 211 / 0.05);
+  --glow: rgb(10 160 144 / 0.22);
+}
+
+/* Display headings: optical-size serif (display cut), tight tracking, lining figures. */
+.font-display {
+  font-family: var(--font-display);
+  font-variation-settings: "opsz" 60;
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.015em;
+}
+
+/* Elegant hairlines: 1px rules in the current text colour at low opacity. */
+.hairline-t {
+  border-top: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+}
+.hairline-b {
+  border-bottom: 1px solid color-mix(in oklab, currentColor 22%, transparent);
+}
+.hairline-v {
+  align-self: stretch;
+  width: 1px;
+  margin-block: 0.35rem;
+  background: color-mix(in oklab, currentColor 28%, transparent);
+}
+
+/* Architectural blueprint grid used on hero bands, sidebar and login. */
+.bg-blueprint {
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.bg-blueprint-dark {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.bg-glow {
+  background-image: radial-gradient(60% 80% at 100% 0%, var(--glow), transparent 70%);
+}
+/* Grid + glow together: each layer keeps its own size (otherwise the glow tiles into dots). */
+.bg-blueprint.bg-glow {
+  background-image:
+    radial-gradient(60% 80% at 100% 0%, var(--glow), transparent 70%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    28px 28px,
+    28px 28px;
+}
+/* Slow "Ken Burns" drift for hero photography (disabled by reduced motion). */
+@keyframes bn-drift {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.12) translate(-1.5%, -1%);
+  }
+}
+.animate-drift {
+  animation: bn-drift 24s ease-in-out infinite alternate;
+}
+.glass {
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-size: 14px;
+  line-height: 1.5;
+  font-feature-settings: "cv11", "ss01";
+}
+
+:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Native <dialog> used by the Modal component */
+dialog.bn-dialog {
+  margin: auto;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  border-radius: 18px;
+  padding: 0;
+  width: min(640px, calc(100vw - 24px));
+  max-height: min(90vh, 900px);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 0.35);
+  /* Dialogs may be declared inside table cells: never inherit their alignment/weight. */
+  text-align: start;
+  font-weight: 400;
+  white-space: normal;
+}
+dialog.bn-dialog.wide {
+  width: min(880px, calc(100vw - 24px));
+}
+/* Sales sheet of a unit (floor-plan click): large, like an album page. */
+dialog.bn-dialog.bn-sheet {
+  width: min(1180px, calc(100vw - 24px));
+  max-height: 92vh;
+}
+dialog.bn-dialog::backdrop {
+  background: rgb(8 20 30 / 0.55);
+  backdrop-filter: blur(3px);
+}
+dialog.bn-dialog[open] {
+  animation: bn-pop 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes bn-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+}
+@keyframes bn-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.bn-enter {
+  animation: bn-fade 0.22s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --background: #fff;
+    --foreground: #000;
+    --card: #fff;
+    --border: #ccc;
+    --muted-foreground: #444;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}
+
+@media screen and (width < 64rem) {
+  .atlas-shell {
+    --drawer-width: min(18rem, 78vw);
+  }
+  .atlas-shell:has(#mobile-menu[open]) .atlas-content {
+    translate: var(--drawer-width) 0;
+  }
+  .atlas-shell:has(#mobile-menu[open]) nav:has([aria-controls="mobile-menu"]) {
+    visibility: hidden;
+  }
+  html:has(#mobile-menu[open]) {
+    overflow: hidden;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .atlas-content {
+      transition: translate 180ms ease-out;
+    }
+  }
+}
