@@ -1,4 +1,5 @@
 import { BrandMark } from "@/components/brand-mark";
+import { EmbedGuard } from "@/components/public/embed-guard";
 import { FavoritesSync } from "@/components/public/unit-tools";
 import { logout } from "../login/actions";
 import { KeyRound, Menu, UserRound } from "lucide-react";
@@ -50,6 +51,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
   return (
     <div className="min-h-screen bg-background text-foreground">
       {me && <SessionActivity remainingMs={me.session_remaining_ms} publicPage />}
+      <EmbedGuard />
       <FavoritesSync userId={me?.role === "CUSTOMER" ? me.id : undefined} />
       <a
         href="#main"

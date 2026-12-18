@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { assetImage } from "@/components/ui/layout";
 import { publicApi, type PublishedAsset, type PublicProject, type PublicProjectDetail } from "@/lib/public";
 import { localized } from "@/lib/utils";
+import { NavModals } from "@/components/public/nav-modals";
 import "@/components/public/all-buildings.css";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/residences">): Promise<Metadata> {
@@ -63,9 +64,13 @@ export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/
           <b><strong>Messaj</strong> Construction</b>
         </Link>
         <nav className="xa-nav">
-          <Link href="/apartments">{t("nav.finder")}</Link>
-          <Link href="/about">{t("nav.about")}</Link>
-          <Link href="/contact">{t("nav.contact")}</Link>
+          <NavModals
+            items={[
+              { href: `/${locale}/apartments`, label: t("nav.finder") },
+              { href: `/${locale}/about`, label: t("nav.about") },
+              { href: `/${locale}/contact`, label: t("nav.contact") },
+            ]}
+          />
           <Link href="/" locale={locale === "sq" ? "en" : "sq"} className="xa-lang">
             {locale === "sq" ? "EN" : "SQ"}
           </Link>

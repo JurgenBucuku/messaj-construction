@@ -334,3 +334,7 @@ dialog.bn-dialog[open] {
     }
   }
 }
+
+/* Public pages shown inside a modal iframe: no site chrome. */
+html[data-embed] header.sticky,
+html[data-embed] footer { display: none; }
