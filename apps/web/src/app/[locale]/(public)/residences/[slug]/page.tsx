@@ -10,7 +10,7 @@ import { floorName as floorNameOf } from "@/lib/floor-name";
 import { CompareBar } from "@/components/public/unit-tools";
 import { buttonVariants } from "@/components/ui/button";
 import { assetImage } from "@/components/ui/layout";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { publicApi, type PublishedAsset, type PublicProjectDetail, type PublicUnit } from "@/lib/public";
 import { mapLinkUrl } from "@/lib/maps";
 import { cn, formatArea, formatEuro, formatNumber, localized } from "@/lib/utils";
@@ -46,6 +46,14 @@ export default async function ResidencePage({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const sp = await searchParams;
   const one = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : "");
+  // The full-screen explorer is the project page; this view only remains for floor-plan deep links.
+  if (!one("floor")) {
+    const building = one("building");
+    redirect({
+      href: `/residences/${encodeURIComponent(slug)}/explore${building ? `?building=${encodeURIComponent(building)}` : ""}`,
+      locale,
+    });
+  }
   const [t, tu, p, assetList, arch, p04] = await Promise.all([
     getTranslations("public"),
     getTranslations("unitType"),
