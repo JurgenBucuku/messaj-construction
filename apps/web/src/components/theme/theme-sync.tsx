@@ -4,6 +4,8 @@ import { useLayoutEffect } from "react";
 import { THEME_KEY, THEME_SCRIPT } from "./theme-script";
 
 function wanted(): "dark" | "light" {
+  // Pages shown inside the modal iframes of the all-buildings page are always dark.
+  if (window.self !== window.top) return "dark";
   try {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === "dark" || saved === "light") return saved;
