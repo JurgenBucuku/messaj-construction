@@ -32,7 +32,7 @@
   padding: 1.6rem clamp(1.2rem, 4vw, 3rem);
 }
 .xa-brand { display: flex; align-items: center; gap: 0.2rem; }
-.xa-brand b strong { font-weight: 800; letter-spacing: 0.02em; }
+.xa-brand b strong { font-weight: 800; }
 .xa-brand b { display: block; font-family: var(--serif); font-size: 2.4rem; font-weight: 500; line-height: 1; }
 .xa-brand small { display: block; font-size: 0.65rem; letter-spacing: 0.3em; color: var(--ink-2); }
 .xa-nav { display: flex; align-items: center; gap: 1.4rem; font-size: 0.9rem; font-weight: 600; }

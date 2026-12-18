@@ -60,7 +60,7 @@ export default async function AllBuildingsPage({ params }: PageProps<"/[locale]/
       <header className="xa-head">
         <Link href="/" className="xa-brand">
           <BrandMark on="dark" className="size-[72px]" />
-          <b><strong>MESSAJ</strong> Construction</b>
+          <b><strong>Messaj</strong> Construction</b>
         </Link>
         <nav className="xa-nav">
           <Link href="/apartments">{t("nav.finder")}</Link>
