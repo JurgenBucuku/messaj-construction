@@ -25,11 +25,11 @@ All limits are configuration (`ASSET_MAX_BYTES`, `IMPORT_MAX_BYTES`, `IMPORT_MAX
 
 ## Why an SVG with photos is refused
 
-An SVG is XML the browser executes, not a plain picture. The sanitizer keeps only vector elements (paths, shapes, text) and refuses `<image>`: it can load external addresses (tracking, requests to internal servers) or hide another SVG with a script inside a "photo". A plan with photos is therefore uploaded as **PDF** (rendered to an image by Atlas) or as PNG/JPEG/WebP; all raster images are decoded and re-encoded by Pillow before storage.
+An SVG is XML the browser executes, not a plain picture. The sanitizer keeps only vector elements (paths, shapes, text) and refuses `<image>`: it can load external addresses (tracking, requests to internal servers) or hide another SVG with a script inside a "photo". A plan with photos is therefore uploaded as **PDF** (rendered to an image by Messaj Construction) or as PNG/JPEG/WebP; all raster images are decoded and re-encoded by Pillow before storage.
 
 ## Sales album → unit polygons
 
-Each page of a sales album has a key plan of the floor ("Pozicionimi i AP. në planimetri") with every apartment as a vector outline and a label `AP_01`, `AP_02` … Atlas reads it (`apps/api/app/modules/design/album.py`), stretches it over the floor plan's drawing and proposes one polygon per unit: label `AP_11` → the unit of that floor whose code ends in 11 (`Q2/K4A11`); when two units share the number, the floor's usual code pattern wins (`K1A1` before `HK1A1`). Neighbouring outlines are trimmed so they never overlap. Proposals are never published by themselves.
+Each page of a sales album has a key plan of the floor ("Pozicionimi i AP. në planimetri") with every apartment as a vector outline and a label `AP_01`, `AP_02` … Messaj Construction reads it (`apps/api/app/modules/design/album.py`), stretches it over the floor plan's drawing and proposes one polygon per unit: label `AP_11` → the unit of that floor whose code ends in 11 (`Q2/K4A11`); when two units share the number, the floor's usual code pattern wins (`K1A1` before `HK1A1`). Neighbouring outlines are trimmed so they never overlap. Proposals are never published by themselves.
 
 - In the floor-plan editor: **Propose from album** (preview, then add to the draft).
 - In the Import Center → Assets: **Generate polygons for all floors** (saved on drafts, report per floor) and **Publish complete floors** (only floors where every unit has a valid polygon).
@@ -38,7 +38,7 @@ Each page of a sales album has a key plan of the floor ("Pozicionimi i AP. në p
 
 ## CAD conversion (DWG/DXF)
 
-No CAD converter is bundled, and none has been verified for ATLAS. `CAD_CONVERTER=none` is the only supported value. An uploaded DWG/DXF:
+No CAD converter is bundled, and none has been verified for MESSAJ CONSTRUCTION. `CAD_CONVERTER=none` is the only supported value. An uploaded DWG/DXF:
 
 - is kept unchanged as the source document (`architecture-source/` storage namespace);
 - shows the processing status **"Source kept — no CAD conversion available"**;
@@ -46,7 +46,7 @@ No CAD converter is bundled, and none has been verified for ATLAS. `CAD_CONVERTE
 
 Please also provide an SVG or PDF export of each drawing (see `client-materials-checklist.md`). The exported file can reference its source through `source_asset_id`.
 
-Converters that could be evaluated later (not tested, licensing to be checked): ODA File Converter (free with registration, proprietary licence), LibreDWG (GPLv3), Teigha / ODA SDK (commercial). The system will not report a conversion as successful until a converter has been integrated and verified with ATLAS's real files.
+Converters that could be evaluated later (not tested, licensing to be checked): ODA File Converter (free with registration, proprietary licence), LibreDWG (GPLv3), Teigha / ODA SDK (commercial). The system will not report a conversion as successful until a converter has been integrated and verified with MESSAJ CONSTRUCTION's real files.
 
 ## Exporting drawings from CAD applications
 

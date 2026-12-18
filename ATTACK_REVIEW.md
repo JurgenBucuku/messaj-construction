@@ -5,7 +5,7 @@ Vazhdim i `AUDIT.md`. Data: 2026-12-11. Modaliteti: vetëm-lexim mbi kodin e apl
 **Çfarë u shtua në repo:** vetëm skedarë të rinj. `apps/api/tests/security/test_attack_review.py` (+ `__init__.py`) dhe ky dokument. Përveç tyre, nga auditi i mëparshëm: `AUDIT.md`, `scripts/audit/route_matrix.py`.
 
 **Çfarë u ekzekutua:**
-- `pytest apps/api/tests/security` kundër bazës lokale `atlas_test` (në kontejnerin Postgres lokal, porti 5433), me `APP_ENV=test`, `STORAGE_BACKEND=memory`. Baza e zhvillimit `atlas` nuk preket, pasi suita rivendos skemën vetëm në `atlas_test`. Nuk u prek S3, AlphaWeb apo shërbim tjetër i jashtëm.
+- `pytest apps/api/tests/security` kundër bazës lokale `messaj_test` (në kontejnerin Postgres lokal, porti 5433), me `APP_ENV=test`, `STORAGE_BACKEND=memory`. Baza e zhvillimit `messaj` nuk preket, pasi suita rivendos skemën vetëm në `messaj_test`. Nuk u prek S3, AlphaWeb apo shërbim tjetër i jashtëm.
 - Disa kërkesa lexim-vetëm (`HEAD`/`GET`) të dërgura te stack-u lokal në ekzekutim (`localhost:3002` dhe `localhost:8002`) për të konfirmuar header-at dhe `/docs`.
 
 **Rezultati i suitës:** `10 passed, 4 xfailed`. Testet `xfail(strict=True)` pohojnë sjelljen e sigurt që kodi aktual **nuk** e jep. Kalojnë si xfail sa kohë problemi ekziston dhe bëhen të kuqe (XPASS) pasi të rregullohet; atëherë hiqet shënimi. Me `--runxfail` secili dështon për arsyen e pritur (dokumentuar më poshtë). Një test CSV dështoi fillimisht nga gabimi im (kod njësie >32 karaktere); u korrigjua dhe u ri-ekzekutua.
@@ -16,7 +16,7 @@ Vazhdim i `AUDIT.md`. Data: 2026-12-11. Modaliteti: vetëm-lexim mbi kodin e apl
 
 ## 0. Gjetje urgjente që duhen parë menjëherë
 
-1. **Tuneli publik është aktiv tani.** `docker ps` tregon `atlas-devtunnel-tunnel-1` të nisur (17 orë) mbi stack-un që ka përdoruesit demo me fjalëkalim të njohur (shih F-01 në `AUDIT.md`). Nuk e kontaktova URL-në publike. Nëse stack-u nuk duhet të jetë i arritshëm nga interneti, ndale me `infra/dev-tunnel/stop.ps1`. Nëse ka të dhëna që nuk janë fiktive, ndërroi fjalëkalimet e demo-s.
+1. **Tuneli publik është aktiv tani.** `docker ps` tregon `messaj-devtunnel-tunnel-1` të nisur (17 orë) mbi stack-un që ka përdoruesit demo me fjalëkalim të njohur (shih F-01 në `AUDIT.md`). Nuk e kontaktova URL-në publike. Nëse stack-u nuk duhet të jetë i arritshëm nga interneti, ndale me `infra/dev-tunnel/stop.ps1`. Nëse ka të dhëna që nuk janë fiktive, ndërroi fjalëkalimet e demo-s.
 2. Konfirmuar live (GET lokal): `/docs` dhe `/api/v1/openapi.json` kthejnë 200 pa autentikim; faqja `/sq/login` e web-it nuk kthen asnjë nga `X-Frame-Options`, `Content-Security-Policy`, `Strict-Transport-Security`, `Referrer-Policy`. Kjo konfirmon F-05 dhe F-06.
 
 ---
@@ -107,7 +107,7 @@ Vazhdim i `AUDIT.md`. Data: 2026-12-11. Modaliteti: vetëm-lexim mbi kodin e apl
 
 ### 1. SQL injection — PASS
 - **Rruga e testuar:** çdo parametër `q`, `sort`, filtra, import XLSX/CSV.
-- **Evidencë:** i vetmi SQL i papërpunuar nga kodi i aplikacionit është `core/ratelimit.py:18-30` (parametra të lidhur `:key`, `:limit`) dhe `app/seed.py:1352` (`TRUNCATE` me emra nga `pg_tables`, CLI i mbrojtur nga `ATLAS_RESET_CONFIRM`). Renditja dinamike: i vetmi parametër `sort` është `Literal[...]` (`public/router.py:365`), pra whitelist. Nuk ka `order_by(getattr(...))`.
+- **Evidencë:** i vetmi SQL i papërpunuar nga kodi i aplikacionit është `core/ratelimit.py:18-30` (parametra të lidhur `:key`, `:limit`) dhe `app/seed.py:1352` (`TRUNCATE` me emra nga `pg_tables`, CLI i mbrojtur nga `MESSAJ_RESET_CONFIRM`). Renditja dinamike: i vetmi parametër `sort` është `Literal[...]` (`public/router.py:365`), pra whitelist. Nuk ka `order_by(getattr(...))`.
 - **Second-order:** importet (`onboarding/inventory.py`, `mapping.py`) kalojnë nga ORM. Emrat e skedarëve nuk hyjnë në SQL.
 - Shih K-05 për `LIKE`.
 
@@ -155,7 +155,7 @@ Vazhdim i `AUDIT.md`. Data: 2026-12-11. Modaliteti: vetëm-lexim mbi kodin e apl
 - `JWT_SECRET` hardcoded si placeholder refuzohet jashtë development (`config.py:140-141`). Në `.env` lokal përdoret placeholder-i (F-01). K-10 për `aud/iss`.
 
 ### 10. Logjika e biznesit dhe race conditions — PARTIAL
-Testet paralele lokale (`tests/security/test_attack_review.py`, bazë `atlas_test`):
+Testet paralele lokale (`tests/security/test_attack_review.py`, bazë `messaj_test`):
 
 | Skenari | Test | Rezultati |
 |---|---|---|

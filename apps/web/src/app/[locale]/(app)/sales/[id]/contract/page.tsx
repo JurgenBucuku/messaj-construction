@@ -43,7 +43,7 @@ export default async function ContractPage({ params }: PageProps<"/[locale]/sale
       >
         <header className="flex items-start justify-between border-b-2 border-[#087f73] pb-6">
           <div>
-            <p className="font-display text-3xl font-semibold text-[#087f73]">Atlas</p>
+            <p className="font-display text-3xl font-semibold text-[#087f73]">Messaj Construction</p>
             <p className="text-xs text-[#55656f]">
               {s.seller.name} · NIPT {s.seller.id_number}
             </p>

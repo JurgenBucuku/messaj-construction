@@ -17,9 +17,9 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "public.seo" });
   return {
-    title: { default: t("title"), template: `%s · Atlas` },
+    title: { default: t("title"), template: `%s · Messaj Construction` },
     description: t("description"),
-    openGraph: { type: "website", siteName: "Atlas", title: t("title"), description: t("description") },
+    openGraph: { type: "website", siteName: "Messaj Construction", title: t("title"), description: t("description") },
     alternates: { languages: { sq: "/sq", en: "/en" } },
   };
 }
@@ -58,7 +58,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
       </a>
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/85 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-5 py-3 sm:px-8">
-          <Link href="/" className="flex items-center gap-3" aria-label="Atlas">
+          <Link href="/" className="flex items-center gap-3" aria-label="Messaj Construction">
             {/* Thin-line mark, as on the full-screen explorer. */}
             <svg
               viewBox="0 0 32 32"
@@ -72,7 +72,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
               <path d="M11 27v-9h10v9" />
               <path d="M6 27h20" />
             </svg>
-            <b className="font-display text-[26px] leading-none font-normal">Atlas</b>
+            <b className="font-display text-[26px] leading-none font-normal">Messaj Construction</b>
           </Link>
           <span className="hairline-v hidden md:block" aria-hidden />
           <nav aria-label={t("nav.label")} className="hidden gap-6 text-sm font-medium md:flex">
@@ -153,7 +153,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
       <footer className="border-t border-border print:hidden">
         <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 text-sm sm:grid-cols-3 sm:px-8">
           <div>
-            <b className="font-display text-lg">ATLAS</b>
+            <b className="font-display text-lg">MESSAJ CONSTRUCTION</b>
             <p className="mt-2 text-muted-foreground">{t("footer")}</p>
           </div>
           <nav aria-label={t("nav.label")} className="grid content-start gap-1.5">
@@ -186,7 +186,7 @@ export default async function PublicLayout({ children, params }: LayoutProps<"/[
           </div>
         </div>
         <p className="border-t border-border px-5 py-4 text-center text-xs text-muted-foreground">
-          © Atlas Real Estate · {t("footerNote")}
+          © Messaj Construction · {t("footerNote")}
         </p>
       </footer>
       <Toaster />

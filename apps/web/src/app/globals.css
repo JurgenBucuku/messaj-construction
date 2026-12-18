@@ -4,7 +4,7 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Design tokens. Brand values come from the client's HTML prototype (Atlas teal + navy).
+ * Design tokens. Brand values come from the client's HTML prototype (Messaj Construction teal + navy).
  * Every component uses the semantic tokens below, so both themes stay in sync.
  * Chart/status hues are the validated categorical slots (CVD-checked for both surfaces).
  */
@@ -316,20 +316,20 @@ dialog.bn-dialog[open] {
 }
 
 @media screen and (width < 64rem) {
-  .atlas-shell {
+  .messaj-shell {
     --drawer-width: min(18rem, 78vw);
   }
-  .atlas-shell:has(#mobile-menu[open]) .atlas-content {
+  .messaj-shell:has(#mobile-menu[open]) .messaj-content {
     translate: var(--drawer-width) 0;
   }
-  .atlas-shell:has(#mobile-menu[open]) nav:has([aria-controls="mobile-menu"]) {
+  .messaj-shell:has(#mobile-menu[open]) nav:has([aria-controls="mobile-menu"]) {
     visibility: hidden;
   }
   html:has(#mobile-menu[open]) {
     overflow: hidden;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .atlas-content {
+    .messaj-content {
       transition: translate 180ms ease-out;
     }
   }

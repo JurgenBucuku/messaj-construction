@@ -6,7 +6,7 @@ https://node.alpha.al/, see https://documenter.getpostman.com/view/23428837/2s7Y
   POST /dergoShitjeBlerje  sales/purchase docs POST /arkaBanka         cash/bank transactions
   POST /artikujpost, /furnitorepost, /magazinatpost, /njesiteBazepost, /nivelTVSHpost,
   POST /importoEksportin   candidate document import
-None of them is assumed verified for Atlas: payloads are built only after the schemas
+None of them is assumed verified for Messaj Construction: payloads are built only after the schemas
 are confirmed against an Alpha TEST company.
 
 The domain never calls Alpha directly. Business code writes an `IntegrationOutbox` row in
@@ -47,7 +47,7 @@ WRITE_CAPABILITIES = frozenset(
 
 @dataclass(frozen=True)
 class AlphaCustomer:
-    external_code: str  # our stable code, e.g. Atlas customer id
+    external_code: str  # our stable code, e.g. Messaj Construction customer id
     name: str
     tax_id: str | None
     email: str | None

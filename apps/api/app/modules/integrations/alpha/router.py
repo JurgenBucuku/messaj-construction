@@ -57,7 +57,7 @@ class MappingRow(BaseModel):
     reference_code: str | None
     external_code: str | None
     last_synced_at: datetime | None
-    atlas_balance: Decimal
+    messaj_balance: Decimal
 
 
 class MappingIn(BaseModel):
@@ -68,7 +68,7 @@ class ReconLine(BaseModel):
     customer_id: uuid.UUID
     customer_name: str
     external_code: str | None
-    atlas_balance: Decimal
+    messaj_balance: Decimal
     alpha_balance: Decimal | None
     difference: Decimal | None
     status: str
@@ -151,7 +151,7 @@ def list_mappings(db: Db, _: CanManage) -> list[MappingRow]:
             reference_code=c.reference_code,
             external_code=maps[c.id].external_id if c.id in maps else None,
             last_synced_at=maps[c.id].last_synced_at if c.id in maps else None,
-            atlas_balance=balances.get(c.id, Decimal(0)),
+            messaj_balance=balances.get(c.id, Decimal(0)),
         )
         for c in customers
     ]
@@ -188,7 +188,7 @@ def reconciliation(db: Db, _: CanManage, only_issues: bool = False) -> ReconOut:
             customer_id=ln.customer_id,
             customer_name=names.get(ln.customer_id, ""),
             external_code=ln.external_code,
-            atlas_balance=ln.atlas_balance,
+            messaj_balance=ln.messaj_balance,
             alpha_balance=ln.alpha_balance,
             difference=ln.difference,
             status=ln.status,

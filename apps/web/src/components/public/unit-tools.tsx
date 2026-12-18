@@ -10,7 +10,7 @@ import { cn, formatEuro } from "@/lib/utils";
 
 /* Local lists (favorites / compare) live in localStorage so anonymous visitors keep them.
    A tiny external store keeps every button on the page in sync. */
-const KEYS = { favorites: "atlas.favorites", compare: "atlas.compare" } as const;
+const KEYS = { favorites: "messaj.favorites", compare: "messaj.compare" } as const;
 type ListKey = keyof typeof KEYS;
 export const COMPARE_MAX = 3;
 const listeners = new Set<() => void>();
@@ -55,17 +55,17 @@ export function useList(key: ListKey) {
 export function FavoritesSync({ userId }: { userId?: string }) {
   useEffect(() => {
     let cancelled = false;
-    const owner = window.localStorage.getItem("atlas.favorites.owner");
+    const owner = window.localStorage.getItem("messaj.favorites.owner");
     const guest = owner === null ? read("favorites") : [];
     if (!userId) {
       if (owner) {
         write("favorites", []);
-        window.localStorage.removeItem("atlas.favorites.owner");
+        window.localStorage.removeItem("messaj.favorites.owner");
       }
       return;
     }
     if (owner !== userId) write("favorites", []);
-    window.localStorage.setItem("atlas.favorites.owner", userId);
+    window.localStorage.setItem("messaj.favorites.owner", userId);
     void mergeFavorites(guest).then((ids) => {
       if (!cancelled && ids) write("favorites", ids);
     });

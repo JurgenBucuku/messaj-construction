@@ -4,7 +4,7 @@
  * shared by the proxy (server) and the top-bar selector (client). The cookie is only a UI
  * default: the API still checks access to the project on every call.
  */
-export const ACTIVE_PROJECT_COOKIE = "atlas_project";
+export const ACTIVE_PROJECT_COOKIE = "messaj_project";
 const ONE_YEAR = 60 * 60 * 24 * 365;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 

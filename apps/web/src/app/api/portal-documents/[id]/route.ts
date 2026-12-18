@@ -18,7 +18,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/portal-docum
       Authorization: `Bearer ${token}`,
       ...PASSIVE_SESSION_HEADERS,
       "X-Forwarded-For": request.headers.get("x-forwarded-for") ?? "",
-      "User-Agent": request.headers.get("user-agent") ?? "atlas-web",
+      "User-Agent": request.headers.get("user-agent") ?? "messaj-web",
     },
     cache: "no-store",
   });

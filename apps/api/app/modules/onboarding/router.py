@@ -82,7 +82,7 @@ def inventory_template(_: CanRead, sample: bool = False) -> Response:
     return _download(
         body,
         XLSX_MIME,
-        "atlas-inventory-sample.xlsx" if sample else "atlas-inventory-template.xlsx",
+        "messaj-inventory-sample.xlsx" if sample else "messaj-inventory-template.xlsx",
     )
 
 

@@ -1,4 +1,4 @@
-# Atlas — Fjalori, proceset e biznesit dhe funksionalitetet
+# Messaj Construction — Fjalori, proceset e biznesit dhe funksionalitetet
 
 > Dokument referimi për ekipin (zhvillues, analistë, testues, përdorues kyç). Përshkruan **si funksionon sistemi sot**, sipas kodit (`apps/api/app`) dhe dokumentacionit në `docs/`. Kur kodi dhe një dokument i vjetër nuk përputhen, ka vlerë kodi. Përditësoje këtë dokument në të njëjtin ndryshim me kodin që prek një proces.
 
@@ -19,7 +19,7 @@ Emrat teknikë (statuset, lejet) jepen në `kod`, sepse kështu shfaqen në API,
 
 | Termi | Përkufizimi | Mos e ngatërro me |
 |---|---|---|
-| **Atlas (Organizata)** | Një organizatë e vetme operative. Puna organizohet sipas projekteve, jo sipas kompanive (FR-045, ADR 0007). | **Kompania** (`Company`): ruan vetëm të dhëna ligjore/kontabël, nuk është kontekst pune. |
+| **Messaj Construction (Organizata)** | Një organizatë e vetme operative. Puna organizohet sipas projekteve, jo sipas kompanive (FR-045, ADR 0007). | **Kompania** (`Company`): ruan vetëm të dhëna ligjore/kontabël, nuk është kontekst pune. |
 | **Projekti** (`Project`) | Një zhvillim ndërtimor, p.sh. një kompleks. Ka emër dygjuhësh, vendndodhje, media, cilësime publike dhe status. | **Ndërtesa**: një projekt ka një ose disa ndërtesa. |
 | **Statusi i projektit** | `PLANNING` (në planifikim) → `IN_SALES` (në shitje) → `COMPLETED` (përfunduar) → `ARCHIVED` (arkivuar). | Statusi i njësisë. |
 | **Ndërtesa / Objekti** (`Building`) | Një ndërtesë brenda projektit. Në kërkesat e klientit quhet "objekt". | |
@@ -51,7 +51,7 @@ Emrat teknikë (statuset, lejet) jepen në `kod`, sepse kështu shfaqen në API,
 
 | Termi | Përkufizimi | Mos e ngatërro me |
 |---|---|---|
-| **Klienti** (`Customer`) | Një person (`PERSON`) ose kompani (`COMPANY`) me kontakte, gjuhë të preferuar dhe historik. Është **global** për gjithë Atlas-n dhe mund të ketë prona në disa projekte (ADR 0009). | **Përdoruesi** (`User`): llogari hyrjeje. Një klient mund të ketë llogari portali me rolin `CUSTOMER`. |
+| **Klienti** (`Customer`) | Një person (`PERSON`) ose kompani (`COMPANY`) me kontakte, gjuhë të preferuar dhe historik. Është **global** për gjithë Messaj-n dhe mund të ketë prona në disa projekte (ADR 0009). | **Përdoruesi** (`User`): llogari hyrjeje. Një klient mund të ketë llogari portali me rolin `CUSTOMER`. |
 | **Aktiviteti i klientit** | Historiku i kontaktit: `NOTE`, `CALL`, `EMAIL`, `MEETING`, `VISIT`. | **Shënimi** (`EntityNote`): lidhet me një rezervim, shitje, kontratë etj. |
 | **Kartela e klientit / Pasqyra** (`statement`) | Pamje e plotë e klientit: pronat, kontratat, pagesat dhe detyrimet. Mund të jetë e konsoliduar ose e filtruar sipas projektit (FR-021). | **Kartela në Alpha**: kartela kontabël, e cila vetëm krahasohet (FR-046). |
 | **Dyfishimi i klientit** | Nëse numri i identifikimit (i normalizuar) është i njëjtë, krijimi refuzohet për rishikim. Përputhja vetëm sipas emrit/email-it është sugjerim dhe kërkon vendim njerëzor. | |
@@ -157,12 +157,12 @@ Emrat teknikë (statuset, lejet) jepen në `kod`, sepse kështu shfaqen në API,
 
 | Termi | Përkufizimi |
 |---|---|
-| **AlphaWeb** | Programi kontabël i Atlas-i. API-ja e tij **nuk është verifikuar**, ndaj sot punon vetëm një adapter **mock**. Shkrimi real (`ALPHA_WRITE_ENABLED`) është i fikur. |
+| **AlphaWeb** | Programi kontabël i Messaj Construction. API-ja e tij **nuk është verifikuar**, ndaj sot punon vetëm një adapter **mock**. Shkrimi real (`ALPHA_WRITE_ENABLED`) është i fikur. |
 | **Mënyra Alpha** (`ALPHA_MODE`) | `disabled`, `mock` ose `live`. `live` refuzohet jashtë prodhimit, që staging-u të mos shkruajë kurrë në Alpha. |
 | **Outbox** | Radha e veprimeve për Alpha (klient, faturë shitjeje, arkëtim). Shkruhet në të njëjtin transaksion me veprimin e biznesit, ndaj asgjë nuk humbet dhe asgjë nuk dërgohet për një veprim të anuluar. |
 | **Statuset e outbox-it** | `NOT_SYNCED`, `PENDING`, `PROCESSING`, `SENT_UNCONFIRMED`, `CONFIRMED` (lexuar mbrapsht nga Alpha), `FAILED` (riprovohet), `REMOTE_STATUS_UNKNOWN` (timeout gjatë shkrimit, nuk riprovohet verbërisht), `VERIFIED_NOT_FOUND`, `NEEDS_REVIEW`, `DEAD` (kërkon njeri), `SKIPPED` (API nuk e mbështet). |
 | **Fatura e shitjes** | Krijohet në outbox **një herë për shitje**, në nënshkrimin e parë, sado kontrata të ketë më pas. |
-| **Rakordimi** | Krahasimi i bilancit të klientit në Atlas me Alpha. Vetëm lexim, nuk shkruan kurrë. |
+| **Rakordimi** | Krahasimi i bilancit të klientit në Messaj Construction me Alpha. Vetëm lexim, nuk shkruan kurrë. |
 | **Referenca e jashtme** | Lidhja e ID-së lokale me kodin në Alpha. |
 | **Shuma kontraktuale / e arkëtuar / e faturuar** | Tri shuma të ndryshme që raportet i mbajnë të ndara: vlera e shitjes, paratë e marra dhe faturat fiskale në Alpha. |
 

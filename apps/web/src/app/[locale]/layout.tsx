@@ -17,8 +17,8 @@ const serif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.PUBLIC_SITE_URL ?? "http://localhost:3410"),
-  title: { default: "Atlas | Real Estate Management", template: "%s · Atlas" },
-  description: "Atlas real estate ERP & CRM",
+  title: { default: "Messaj Construction | Real Estate Management", template: "%s · Messaj Construction" },
+  description: "Messaj Construction real estate ERP & CRM",
 };
 
 export const viewport: Viewport = {

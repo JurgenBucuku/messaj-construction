@@ -37,7 +37,7 @@ export default async function LoginPage({ params, searchParams }: PageProps<"/[l
               </svg>
             </div>
             <div className="leading-tight">
-              <b className="font-display block text-2xl font-semibold">Atlas</b>
+              <b className="font-display block text-2xl font-semibold">Messaj Construction</b>
               <span className="text-[10px] font-bold tracking-[0.18em] text-muted-foreground uppercase">
                 Real Estate · Albania
               </span>

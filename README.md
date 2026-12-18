@@ -1,4 +1,4 @@
-# Atlas Real Estate Management
+# Messaj Construction Management
 
 Bilingual (Albanian/English) ERP + CRM for construction and real-estate developers: projects, interactive apartment selection, reservations, sales, contracts, collections, CRM, plan-change requests, reporting, RBAC and a full audit trail.
 
@@ -27,7 +27,7 @@ cd apps/web && npm install && cd ../..
 make web            # http://localhost:3000
 ```
 
-Log in with `admin@atlas.demo` / `demo123`. Other demo roles: `manager@`, `agent@`, `finance@`, `architect@`, `viewer@atlas.demo` (same password).
+Log in with `admin@messaj.demo` / `demo123`. Other demo roles: `manager@`, `agent@`, `finance@`, `architect@`, `viewer@messaj.demo` (same password).
 
 Everything in containers instead: `cp .env.example .env && docker compose up -d --build` (http://localhost:3410).
 
@@ -35,7 +35,7 @@ Everything in containers instead: `cp .env.example .env && docker compose up -d 
 
 | | |
 |-|-|
-| `make test` | API tests (pytest; DB tests need PostgreSQL with database `atlas_test`) + web tests (vitest) |
+| `make test` | API tests (pytest; DB tests need PostgreSQL with database `messaj_test`) + web tests (vitest) |
 | `make lint` | ruff, ruff format, mypy, eslint, tsc |
 | `cd apps/api && uv run alembic revision --autogenerate -m "..."` | New migration (review it before committing) |
 | API docs | Swagger `/docs`, ReDoc `/redoc`, spec `/api/v1/openapi.json` |
@@ -52,7 +52,7 @@ Everything in containers instead: `cp .env.example .env && docker compose up -d 
 ## Pushing to GitLab
 
 ```bash
-git remote add origin git@gitlab.com:<group>/atlas.git
+git remote add origin git@gitlab.com:<group>/messaj.git
 git push -u origin main
 ```
 

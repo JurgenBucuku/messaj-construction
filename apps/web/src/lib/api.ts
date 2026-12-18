@@ -879,7 +879,7 @@ export type AlphaMapping = {
   reference_code: string | null;
   external_code: string | null;
   last_synced_at: string | null;
-  atlas_balance: Money;
+  messaj_balance: Money;
 };
 
 export type AlphaRecon = {
@@ -888,7 +888,7 @@ export type AlphaRecon = {
     customer_id: string;
     customer_name: string;
     external_code: string | null;
-    atlas_balance: Money;
+    messaj_balance: Money;
     alpha_balance: Money | null;
     difference: Money | null;
     status: string;

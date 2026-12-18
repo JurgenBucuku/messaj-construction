@@ -603,7 +603,7 @@ def export_csv(
         for c in db.scalars(select(Customer).order_by(Customer.last_name)):
             w.writerow([customer_name(c), c.email, c.phone, c.id_number, c.created_at.date()])
     buf.seek(0)
-    filename = f"atlas-{kind}-{datetime.now(UTC):%Y%m%d}.csv"
+    filename = f"messaj-{kind}-{datetime.now(UTC):%Y%m%d}.csv"
     return StreamingResponse(
         iter([buf.getvalue()]),
         media_type="text/csv; charset=utf-8",

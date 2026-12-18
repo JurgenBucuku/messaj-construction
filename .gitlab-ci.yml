@@ -1,4 +1,4 @@
-# Atlas CI/CD (GitLab).
+# Messaj Construction CI/CD (GitLab).
 # Flow: feature branch -> merge request -> lint/type -> tests -> security -> build images
 #       -> deploy DEV (auto on main) -> deploy STAGING (manual, before Sprint Review)
 #       -> deploy PRODUCTION (manual, on tag, after DB backup).
@@ -57,12 +57,12 @@ api:test:
     - name: postgres:16-alpine
       alias: db
   variables:
-    POSTGRES_USER: atlas
-    POSTGRES_PASSWORD: atlas
-    POSTGRES_DB: atlas_test
+    POSTGRES_USER: messaj
+    POSTGRES_PASSWORD: messaj
+    POSTGRES_DB: messaj_test
     APP_ENV: test
-    DATABASE_URL: postgresql+psycopg://atlas:atlas@db:5432/atlas_test
-    ATLAS_DESTRUCTIVE_TEST_URL: postgresql+psycopg://atlas:atlas@db:5432/atlas_test
+    DATABASE_URL: postgresql+psycopg://messaj:messaj@db:5432/messaj_test
+    MESSAJ_DESTRUCTIVE_TEST_URL: postgresql+psycopg://messaj:messaj@db:5432/messaj_test
   script:
     # Migrations up -> down -> up and the concurrency tests run against real PostgreSQL.
     - uv run alembic upgrade head

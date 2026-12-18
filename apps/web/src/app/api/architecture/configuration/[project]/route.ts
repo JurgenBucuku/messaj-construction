@@ -20,7 +20,7 @@ export async function GET(_: Request, ctx: Context) {
   if (!UUID.test(project)) return new Response(null, { status: 404, headers: noStore });
   return forward(() => api(`/architecture-configuration/${project}`), {
     ...noStore,
-    "Content-Disposition": "attachment; filename=atlas-architecture.json",
+    "Content-Disposition": "attachment; filename=messaj-architecture.json",
   });
 }
 

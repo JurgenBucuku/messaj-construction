@@ -45,7 +45,7 @@ CUSTOMER = "customer"
 
 
 def customer_balances(db: Session) -> dict[uuid.UUID, Decimal]:
-    """Atlas receivable per customer: open installments minus net cash/bank collections."""
+    """Messaj Construction receivable per customer: open installments minus net cash/bank collections."""
     sales = list(
         db.scalars(
             select(Sale).where(Sale.status.notin_([SaleStatus.CANCELLED, SaleStatus.REVOKED]))
@@ -225,7 +225,7 @@ def run_dispatch(db: Session, user_id: uuid.UUID | None) -> SyncRun:
 def run_reconciliation(
     db: Session, user_id: uuid.UUID | None, adapter: AlphaAdapter | None = None
 ) -> SyncRun:
-    """Compare every customer's Atlas balance with Alpha (READ only, never writes)."""
+    """Compare every customer's Messaj Construction balance with Alpha (READ only, never writes)."""
     adapter = adapter or get_adapter(db)
     run = SyncRun(
         kind="reconcile",
@@ -248,9 +248,9 @@ def run_reconciliation(
     maps = mappings(db)
     customer_ids = set(balances) | set(maps)
     for cid in sorted(customer_ids, key=str):
-        atlas = balances.get(cid, Decimal(0))
+        messaj = balances.get(cid, Decimal(0))
         ref = maps.get(cid)
-        line = ReconciliationLine(run_id=run.id, customer_id=cid, atlas_balance=atlas)
+        line = ReconciliationLine(run_id=run.id, customer_id=cid, messaj_balance=messaj)
         if ref is None:
             line.status = "UNMAPPED"
         else:
@@ -267,7 +267,7 @@ def run_reconciliation(
                 line.detail = line.detail or "no balance returned by Alpha"
             else:
                 line.alpha_balance = remote.balance
-                line.difference = remote.balance - atlas
+                line.difference = remote.balance - messaj
                 line.status = "MATCH" if line.difference == 0 else "DIFFERENCE"
                 ref.last_synced_at = datetime.now(UTC)
         counts[line.status] += 1
@@ -307,7 +307,7 @@ def customer_alpha(db: Session, customer_id: uuid.UUID) -> dict[str, Any]:
         "mapped": ref is not None,
         "external_code": ref.external_id if ref else None,
         "last_synced_at": ref.last_synced_at if ref else None,
-        "atlas_balance": line.atlas_balance if line else None,
+        "messaj_balance": line.messaj_balance if line else None,
         "alpha_balance": line.alpha_balance if line else None,
         "difference": line.difference if line else None,
         "status": line.status if line else None,

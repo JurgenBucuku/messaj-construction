@@ -1,4 +1,4 @@
-# ATLAS P04 Advanced Architectural Studio
+# MESSAJ CONSTRUCTION P04 Advanced Architectural Studio
 
 Local technical verification on 9 December 2026 from baseline `main` at `e3ad4cd`. The implementation extends the existing Studio, inventory and public catalog. The functional reference is a facade that opens floor plans and a list that stays synchronized with the drawing. [AXA Residence](https://premiumgroup.al/axa-residence/) · [Image Map Pro real-estate tutorial](https://imagemappro.com/tutorials/real-estate)
 
@@ -69,7 +69,7 @@ The API used a temporary PostgreSQL 16 schema and memory storage. Browser runs u
 | Static and migration checks | Ruff and Mypy passed. Alembic reported no pending operations. The existing customer/user foreign-key cycle and test dependency deprecations produced warnings. |
 
 ```powershell
-# apps/api with the disposable DATABASE_URL and ATLAS_DESTRUCTIVE_TEST_URL
+# apps/api with the disposable DATABASE_URL and MESSAJ_DESTRUCTIVE_TEST_URL
 .\.venv\Scripts\python.exe -m pytest -q -ra -p no:cacheprovider --basetemp $auditTemp --tb=short
 .\.venv\Scripts\python.exe -m alembic check
 .\.venv\Scripts\python.exe -m ruff check app tests migrations/versions/20261209_0014_architecture_integrity.py migrations/versions/20261209_0015_architecture_views.py migrations/versions/20261209_0016_architectural_lifecycle.py
@@ -85,13 +85,13 @@ npm.cmd run test:e2e -- --output $auditResults
 
 ## Traceability and client decisions
 
-The [requirements matrix](requirements/requirements-traceability-matrix.md) retains FR-001–FR-053. P04 evidence is provisional against the available v2.0 baseline and repository registry. The exact `ATLAS_Kerkesat_e_Konsoliduara_v2.1_53_Kerkesa.txt` was unavailable in the searched project records. FR-045 uses the corrected single-organization, project-based model.
+The [requirements matrix](requirements/requirements-traceability-matrix.md) retains FR-001–FR-053. P04 evidence is provisional against the available v2.0 baseline and repository registry. The exact `MESSAJ_Kerkesat_e_Konsoliduara_v2.1_53_Kerkesa.txt` was unavailable in the searched project records. FR-045 uses the corrected single-organization, project-based model.
 
-ATLAS must confirm the engineering and publication decision matrix, named construction recipients and customer document delivery rules. The v2.1 document, real architectural drawings, approved public originals, evidence of ClamAV/production storage integration, and official-site scope and access are pending. Shared and contractual areas require approved inventory fields and files. Geometry remains a presentation and navigation layer. Real CAD inputs and verified conversion remain a separate acceptance item.
+MESSAJ CONSTRUCTION must confirm the engineering and publication decision matrix, named construction recipients and customer document delivery rules. The v2.1 document, real architectural drawings, approved public originals, evidence of ClamAV/production storage integration, and official-site scope and access are pending. Shared and contractual areas require approved inventory fields and files. Geometry remains a presentation and navigation layer. Real CAD inputs and verified conversion remain a separate acceptance item.
 
 ## Independent Claude Code review
 
-1. Reconcile the 53 identifiers against the authoritative source and review the technical and customer-release rules with ATLAS.
+1. Reconcile the 53 identifiers against the authoritative source and review the technical and customer-release rules with MESSAJ CONSTRUCTION.
 2. Re-run API and browser suites on a fresh isolated stack. Challenge direct UUID access, withdrawal/revocation, simultaneous approvals, replacement issuance and configuration replay using fictional records.
 3. Add a client-supplied complex SVG and two entrance drawings for the same floor. Measure mapping and Explorer responsiveness on a representative phone and desktop.
 4. Exercise the official integration in authorized staging with expiry, source-file scanning, storage isolation and public response policy verified end to end.

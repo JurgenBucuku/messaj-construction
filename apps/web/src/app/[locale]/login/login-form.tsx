@@ -9,19 +9,19 @@ import { cn } from "@/lib/utils";
 import { enrollMfa, type EnrollmentState, login, type LoginState } from "./actions";
 
 const DEMO = [
-  ["ADMIN", "admin@atlas.demo"],
-  ["SALES_MANAGER", "manager@atlas.demo"],
-  ["SALES_AGENT", "agent@atlas.demo"],
-  ["FINANCE", "finance@atlas.demo"],
-  ["ARCHITECT", "architect@atlas.demo"],
-  ["VIEWER", "viewer@atlas.demo"],
-  ["CUSTOMER", "customer@atlas.demo"],
+  ["ADMIN", "admin@messaj.demo"],
+  ["SALES_MANAGER", "manager@messaj.demo"],
+  ["SALES_AGENT", "agent@messaj.demo"],
+  ["FINANCE", "finance@messaj.demo"],
+  ["ARCHITECT", "architect@messaj.demo"],
+  ["VIEWER", "viewer@messaj.demo"],
+  ["CUSTOMER", "customer@messaj.demo"],
 ] as const;
 
 export function LoginForm({ next, defaultEmail }: { next?: string; defaultEmail?: string }) {
   const t = useTranslations();
   const [state, action, pending] = useActionState<LoginState, FormData>(login, {});
-  const [email, setEmail] = useState(defaultEmail ?? (next ? "customer@atlas.demo" : "admin@atlas.demo"));
+  const [email, setEmail] = useState(defaultEmail ?? (next ? "customer@messaj.demo" : "admin@messaj.demo"));
   const [show, setShow] = useState(false);
   const [enroll, setup, busy] = useActionState<EnrollmentState, FormData>(enrollMfa, {});
   return (

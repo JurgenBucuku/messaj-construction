@@ -9,12 +9,12 @@ mkdirSync(evidence, { recursive: true });
 
 async function login(request: APIRequestContext, page: Page, name: string, password = "demo123") {
   const response = await request.post(api + "/auth/login", {
-    form: { username: name + "@atlas.demo", password },
+    form: { username: name + "@messaj.demo", password },
   });
   expect(response.status()).toBe(200);
   const { access_token } = await response.json();
   await page.context().clearCookies();
-  await page.context().addCookies([{ name: "atlas_token", value: access_token, url: web }]);
+  await page.context().addCookies([{ name: "messaj_token", value: access_token, url: web }]);
   return { Authorization: "Bearer " + access_token };
 }
 
@@ -33,7 +33,7 @@ test("project and property grants apply through admin, inventory and technical w
   async function account(name: string, role: string) {
     const response = await request.post(api + "/users", {
       headers: admin,
-      data: { role, email: name + "@atlas.demo", password, full_name: name, locale: "en" },
+      data: { role, email: name + "@messaj.demo", password, full_name: name, locale: "en" },
     });
     expect(response.status()).toBe(201);
     return response.json();

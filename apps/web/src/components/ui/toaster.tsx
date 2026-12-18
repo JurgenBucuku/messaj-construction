@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 type Kind = "success" | "error" | "info";
 type Item = { id: number; message: string; kind: Kind };
 
-const EVENT = "atlas:toast";
+const EVENT = "messaj:toast";
 
 export function toast(message: string, kind: Kind = "info") {
   window.dispatchEvent(new CustomEvent(EVENT, { detail: { message, kind } }));

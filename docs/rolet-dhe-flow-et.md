@@ -1,4 +1,4 @@
-# Atlas — Rolet dhe flow-et funksionale
+# Messaj Construction — Rolet dhe flow-et funksionale
 
 > Çfarë bën secili rol në sistem, hap pas hapi, dhe si kalon puna nga një rol te tjetri. Termat shpjegohen në [fjalor-dhe-procese-biznesi.md](fjalor-dhe-procese-biznesi.md). Lejet vijnë nga `apps/api/app/core/rbac.py` dhe menutë nga `apps/web/src/lib/rbac.ts`. Përditësoje këtë dokument kur ndryshon një leje ose një flow.
 
@@ -227,7 +227,7 @@ Dy rregulla vlejnë për të gjitha rolet:
 
 ### 3.8 Klienti
 
-**Qëllimi:** sheh pronat e veta dhe komunikon me Atlas-n.
+**Qëllimi:** sheh pronat e veta dhe komunikon me Messaj-n.
 
 1. **Website:** shfleton projektet dhe njësitë. Statusi është neutral dhe çmimet shfaqen sipas cilësimit. Mund të dërgojë formë kontakti ose vizite pa llogari.
 2. **Regjistrimi:** krijon llogari → verifikon email-in. Llogaria është gjithmonë `CUSTOMER`.

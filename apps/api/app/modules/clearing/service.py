@@ -59,7 +59,7 @@ class ItemSpec:
 class Totals:
     property_value: Decimal
     compensation_value: Decimal
-    difference: Decimal  # > 0 partner owes Atlas, < 0 Atlas owes partner
+    difference: Decimal  # > 0 partner owes Messaj Construction, < 0 Messaj Construction owes partner
     compensation_settled: Decimal
     difference_settled: Decimal
     compensation_remaining: Decimal

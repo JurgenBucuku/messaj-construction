@@ -1,6 +1,6 @@
 # Client materials checklist (per project)
 
-Send the materials to the ATLAS project team. Everything can then be imported through the Project Import Center without code changes. Formats and limits are in `architectural-file-formats.md`.
+Send the materials to the MESSAJ CONSTRUCTION project team. Everything can then be imported through the Project Import Center without code changes. Formats and limits are in `architectural-file-formats.md`.
 
 ## A. Project information
 - [ ] Project code (max 16 characters) and name in Albanian and English

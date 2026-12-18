@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/about">)
 
 const SOCIAL = ["facebook_url", "instagram_url", "linkedin_url", "youtube_url", "social_url"] as const;
 
-/** About ATLAS: CMS company description, statistics, contact details and social links. */
+/** About MESSAJ CONSTRUCTION: CMS company description, statistics, contact details and social links. */
 export default async function AboutPage({ params }: PageProps<"/[locale]/about">) {
   const { locale } = await params;
   setRequestLocale(locale);
@@ -33,7 +33,7 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
     <>
       <section className="border-b border-border bg-nav text-white">
         <div className="mx-auto max-w-7xl px-5 pt-20 pb-16 sm:px-8">
-          <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#8fd8c6] uppercase">ATLAS</p>
+          <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#8fd8c6] uppercase">MESSAJ CONSTRUCTION</p>
           <h1 className="font-display mt-3 max-w-3xl text-5xl font-medium sm:text-6xl">{t("about.title")}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/80">
             {copy.about || t("about.body")}

@@ -169,7 +169,7 @@ export default async function ClearingDetailPage({ params }: PageProps<"/[locale
             Number(T.difference) > 0
               ? t("clearing.partnerPays")
               : Number(T.difference) < 0
-                ? t("clearing.atlasPays")
+                ? t("clearing.messajPays")
                 : t("clearing.balanced")
           }
         />

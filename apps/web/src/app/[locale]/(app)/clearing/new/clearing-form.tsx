@@ -246,7 +246,7 @@ export function ClearingForm({
             {diff > 0
               ? t("clearing.partnerPays")
               : diff < 0
-                ? t("clearing.atlasPays")
+                ? t("clearing.messajPays")
                 : t("clearing.balanced")}
           </dd>
         </div>

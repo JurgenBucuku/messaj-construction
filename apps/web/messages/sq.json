@@ -312,7 +312,7 @@
     "available": "Njësi të lira"
   },
   "app": {
-    "name": "Atlas",
+    "name": "Messaj Construction",
     "tagline": "Real Estate · Shqipëri",
     "signOut": "Dil",
     "language": "Gjuha",
@@ -324,7 +324,7 @@
     "closeMenu": "Mbyll menunë",
     "menu": "Menuja",
     "skip": "Kalo te përmbajtja",
-    "company": "Atlas Real Estate",
+    "company": "Messaj Construction",
     "portfolio": "Portofoli i pronave · Shqipëri",
     "viewSite": {
       "label": "Shiko faqen",
@@ -387,7 +387,7 @@
   },
   "login": {
     "kicker": "Hapësira e punës",
-    "title": "Mirë se vini në Atlas.",
+    "title": "Mirë se vini në Messaj Construction.",
     "subtitle": "Projektet, inventari, rezervimet, kontratat dhe arkëtimet — në një vend të vetëm, të sigurt dhe të audituar.",
     "email": "Email",
     "password": "Fjalëkalimi",
@@ -401,7 +401,7 @@
     "statProjects": "Projekte aktive",
     "statWorkflows": "Procese kryesore",
     "statAudit": "Gjurmë auditimi",
-    "footer": "© Atlas Real Estate",
+    "footer": "© Messaj Construction",
     "backToSite": "Kthehu te faqja"
   },
   "common": {
@@ -1164,7 +1164,7 @@
     "differenceRemaining": "Diferenca e mbetur",
     "differenceMethod": "Diferenca paguhet me",
     "partnerPays": "Partneri paguan diferencën",
-    "atlasPays": "Atlas paguan diferencën",
+    "messajPays": "Messaj Construction paguan diferencën",
     "balanced": "Vlerat janë të barabarta",
     "create": "Krijo draftin",
     "submit": "Dërgo për miratim",
@@ -1301,7 +1301,7 @@
       "mapped": "I lidhur",
       "external_code": "Kodi në Alpha",
       "last_synced_at": "Sinkronizimi i fundit",
-      "atlas_balance": "Balanca në Atlas",
+      "messaj_balance": "Balanca në Messaj Construction",
       "alpha_balance": "Balanca në Alpha",
       "difference": "Diferenca",
       "status": "Statusi"
@@ -1337,12 +1337,12 @@
     "showAll": "Shfaqi të gjitha",
     "noLines": "Nuk ka rreshta rakordimi.",
     "externalCode": "Kodi në Alpha",
-    "reference": "Referenca në Atlas",
-    "atlasBalance": "Balanca në Atlas",
+    "reference": "Referenca në Messaj Construction",
+    "messajBalance": "Balanca në Messaj Construction",
     "alphaBalance": "Balanca në Alpha",
     "difference": "Diferenca",
     "lastSynced": "Sinkronizimi i fundit",
-    "mappingsHint": "Lidhni çdo klient të Atlas-i me kodin e tij në Alpha.",
+    "mappingsHint": "Lidhni çdo klient të Messaj Construction me kodin e tij në Alpha.",
     "noMappings": "Nuk ka klientë për t'u lidhur.",
     "setMapping": "Cakto kodin Alpha",
     "mappingClearHint": "Lëreni bosh për ta hequr lidhjen.",
@@ -1421,7 +1421,7 @@
     "staffLogin": "Hyrja e stafit",
     "dashboard": "Paneli i stafit",
     "hero": {
-      "kicker": "Atlas · Prezantimi i projekteve",
+      "kicker": "Messaj Construction · Prezantimi i projekteve",
       "title": "Hapësira për të jetuar. Projekte për t’u zbuluar.",
       "body": "Eksploroni projektet rezidenciale, vendndodhjet dhe disponueshmërinë e njësive. Nga fasada te kati — çdo hap në një përvojë vizuale.",
       "explore": "Shiko projektet",
@@ -1554,7 +1554,7 @@
     },
     "about": {
       "title": "Rreth nesh",
-      "body": "Atlas prezanton projektet dhe shërbimet e shitjes në një platformë të vetme: nga vizita e parë deri te arkëtimi përfundimtar.",
+      "body": "Messaj Construction prezanton projektet dhe shërbimet e shitjes në një platformë të vetme: nga vizita e parë deri te arkëtimi përfundimtar.",
       "explore": {
         "title": "Eksploro",
         "body": "Shfletoni projektet, katet dhe apartamentet pa llogari."
@@ -1567,7 +1567,7 @@
         "title": "Përmbyll marrëveshjen",
         "body": "Ekipi i shitjes ndjek me ju rezervimin, kontratën dhe planin e pagesave."
       },
-      "more": "Më shumë për ATLAS"
+      "more": "Më shumë për MESSAJ CONSTRUCTION"
     },
     "contact": {
       "title": "Flisni me ekipin e shitjes",
@@ -1577,8 +1577,8 @@
     "footer": "Pasuri të paluajtshme · Shqipëri",
     "footerNote": "Formularët mbledhin vetëm sa nevojitet për t'ju përgjigjur.",
     "seo": {
-      "title": "Atlas — Projekte rezidenciale dhe apartamente",
-      "description": "Eksploroni projektet rezidenciale Atlas, gjeni apartamentin, krahasoni njësitë dhe kërkoni një vizitë."
+      "title": "Messaj Construction — Projekte rezidenciale dhe apartamente",
+      "description": "Eksploroni projektet rezidenciale Messaj Construction, gjeni apartamentin, krahasoni njësitë dhe kërkoni një vizitë."
     },
     "skip": "Kalo te përmbajtja",
     "menu": "Menyja",
@@ -1693,7 +1693,7 @@
         "afternoon": "Pasdite",
         "evening": "Mbrëmje"
       },
-      "consent": "Pranoj që Atlas të përdorë të dhënat e mia të kontaktit për këtë kërkesë."
+      "consent": "Pranoj që Messaj Construction të përdorë të dhënat e mia të kontaktit për këtë kërkesë."
     },
     "compare": {
       "title": "Krahaso apartamentet",
@@ -1707,7 +1707,7 @@
       "title": "Flisni me ekipin e shitjes",
       "subtitle": "Bëni një pyetje ose rezervoni vizitë. Përgjigjemi brenda një dite pune.",
       "phone": "+355 69 238 6456",
-      "email": "info@atlas.demo",
+      "email": "info@messaj.demo",
       "topic": "Tema",
       "kind": {
         "CONTACT": "Pyetje",
@@ -1823,7 +1823,7 @@
     "password": "Fjalëkalimi",
     "password2": "Përsërit fjalëkalimin",
     "passwordHint": "Të paktën 8 karaktere.",
-    "consent": "Pranoj që Atlas të përpunojë të dhënat e mia për trajtimin e kërkesave.",
+    "consent": "Pranoj që Messaj Construction të përpunojë të dhënat e mia për trajtimin e kërkesave.",
     "createAccount": "Krijo llogarinë",
     "customerOnly": "Regjistrimi krijon llogari klienti. Llogaritë e stafit krijohen nga administratori.",
     "registered": "Llogaria u krijua. Kontrolloni email-in për ta verifikuar.",
@@ -2452,7 +2452,7 @@
     },
     "album": {
       "title": "Lidh planet me njësitë nga albumi",
-      "hint": "Faqja e albumit të shitjes ka skicën e katit me të gjitha apartamentet (AP_01, AP_02 …). Atlas e shtrin mbi planin e katit dhe vizaton vetë një poligon për çdo njësi. Rezultati ruhet si draft: e kontrolloni në editor dhe e publikoni.",
+      "hint": "Faqja e albumit të shitjes ka skicën e katit me të gjitha apartamentet (AP_01, AP_02 …). Messaj Construction e shtrin mbi planin e katit dhe vizaton vetë një poligon për çdo njësi. Rezultati ruhet si draft: e kontrolloni në editor dhe e publikoni.",
       "step1": "Ngarkoni planet e kateve (PDF ose SVG) dhe PDF-të e albumit si plan njësie: ruhen si imazh me foto, ndërsa PDF-ja mbetet pas tyre si burim i skicës. \"Mixed upload\" me manifest i lidh vetë me katin dhe njësinë.",
       "step2": "Shtypni \"Gjenero poligonet\": çdo plan kati draft merr poligonet nga skica e albumit.",
       "step3": "Kontrolloni katet në editor (\"Hap\") ose publikoni menjëherë katet që kanë të gjitha njësitë.",
@@ -2486,7 +2486,7 @@
     },
     "floorAlbum": {
       "title": "Ngarko katin nga albumi",
-      "hint": "Zgjidhni katin, hidhni planimetrinë e katit dhe faqet e albumit të shitjes (një PDF për apartament ose gjithë albumin). Atlas e njeh vetë apartamentin e çdo faqeje, e ruan faqen me foto si plan njësie dhe vizaton poligonet mbi planin e katit. Pa manifest. Gjithçka mbetet draft deri sa të shtypni \"Publiko\".",
+      "hint": "Zgjidhni katin, hidhni planimetrinë e katit dhe faqet e albumit të shitjes (një PDF për apartament ose gjithë albumin). Messaj Construction e njeh vetë apartamentin e çdo faqeje, e ruan faqen me foto si plan njësie dhe vizaton poligonet mbi planin e katit. Pa manifest. Gjithçka mbetet draft deri sa të shtypni \"Publiko\".",
       "building": "Ndërtesa",
       "floorPick": "Kati",
       "chooseFloor": "Zgjidhni katin…",
@@ -2763,7 +2763,7 @@
     "mergedFromBanner": "Kjo njësi është krijuar duke bashkuar njësi të tjera.",
     "changeCodeShort": "Kodi",
     "changeCode": "Ndrysho kodin e {code}",
-    "changeCodeHint": "Për t'u përputhur me kodin që regjistron Atlas (p.sh. garsonierja Q2/BK1A1). Vlen për çdo status; dokumentet e lëshuara mbajnë kodin e vjetër. Unik në objekt, regjistrohet në historik.",
+    "changeCodeHint": "Për t'u përputhur me kodin që regjistron Messaj Construction (p.sh. garsonierja Q2/BK1A1). Vlen për çdo status; dokumentet e lëshuara mbajnë kodin e vjetër. Unik në objekt, regjistrohet në historik.",
     "newCode": "Kodi i ri"
   },
   "history": {

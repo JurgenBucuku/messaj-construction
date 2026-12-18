@@ -1,4 +1,4 @@
-# Atlas: cikli i shitjes së një apartamenti
+# Messaj Construction: cikli i shitjes së një apartamenti
 
 > Nga kërkesa e klientit deri te pagesa e plotë: kush e bën çdo hap, çfarë statusi ka njësia (apartamenti, vendi i parkimit) dhe çfarë bllokohet në planimetri. Detajet teknike janë te [rolet-dhe-flow-et.md](rolet-dhe-flow-et.md) (F1–F3) dhe [architecture.md](architecture.md) §3.4 dhe §4.
 

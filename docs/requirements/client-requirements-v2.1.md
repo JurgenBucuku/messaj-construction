@@ -152,7 +152,7 @@ Lidhja e disa kontratave dhe palëve me të njëjtin apartament, duke ruajtur hi
 
 ### FR-038 — Arkëtimet për llogari të palëve të treta
 
-Evidentimi i arkëtimeve në llogarinë e Atlas-i që ekonomikisht u përkasin furnitorëve ose palëve të treta dhe dallimi i tyre nga arkëtimet e vetë Atlas-i.
+Evidentimi i arkëtimeve në llogarinë e Messaj Construction që ekonomikisht u përkasin furnitorëve ose palëve të treta dhe dallimi i tyre nga arkëtimet e vetë Messaj Construction.
 
 ### FR-039 — Backup dhe rikuperimi
 
@@ -178,9 +178,9 @@ Mundësia e konfigurimit të çmimeve që shfaqen publikisht dhe kontaktimi i ag
 
 Njoftim përpara skadimit të rezervimit, me mundësi zgjatjeje të afatit ose lirimit të apartamentit nga personi përgjegjës.
 
-### FR-045 — One ATLAS organization with project-based operations
+### FR-045 — One MESSAJ CONSTRUCTION organization with project-based operations
 
-The P01 interpretation proposed separate company memberships and operational contexts. P01.2 supersedes that interpretation. ATLAS runs one operational organization and uses Project / Building / Entrance or Section / Floor / Unit as the operational hierarchy. Existing Company identifiers carry legal or accounting metadata. Users select a project for their current work. Grants determine their access, and a customer can hold properties across projects.
+The P01 interpretation proposed separate company memberships and operational contexts. P01.2 supersedes that interpretation. MESSAJ CONSTRUCTION runs one operational organization and uses Project / Building / Entrance or Section / Floor / Unit as the operational hierarchy. Existing Company identifiers carry legal or accounting metadata. Users select a project for their current work. Grants determine their access, and a customer can hold properties across projects.
 
 ### FR-046 — Situacioni financiar nga Alpha
 

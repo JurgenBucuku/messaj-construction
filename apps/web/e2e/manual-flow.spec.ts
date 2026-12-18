@@ -16,12 +16,12 @@ const media = path.resolve("public/media");
 
 async function signIn(request: APIRequestContext, page: Page, role: string) {
   const r = await request.post(api + "/auth/login", {
-    form: { username: `${role}@atlas.demo`, password: "demo123" },
+    form: { username: `${role}@messaj.demo`, password: "demo123" },
   });
   expect(r.status()).toBe(200);
   const token = (await r.json()).access_token as string;
   await page.context().clearCookies();
-  await page.context().addCookies([{ name: "atlas_token", value: token, url: web }]);
+  await page.context().addCookies([{ name: "messaj_token", value: token, url: web }]);
   return { Authorization: "Bearer " + token };
 }
 

@@ -70,12 +70,12 @@ test("configuration export and preview create a draft from matched inventory, le
   request,
 }) => {
   const signIn = await request.post(`${api}/auth/login`, {
-    form: { username: "architect@atlas.demo", password: "demo123" },
+    form: { username: "architect@messaj.demo", password: "demo123" },
   });
   expect(signIn.ok()).toBeTruthy();
   const { access_token } = await signIn.json();
   const headers = { Authorization: `Bearer ${access_token}` };
-  await page.context().addCookies([{ name: "atlas_token", value: access_token, url: web }]);
+  await page.context().addCookies([{ name: "messaj_token", value: access_token, url: web }]);
   const projects = await (await request.get(`${api}/projects`, { headers })).json();
   const project = projects.find((p: { code: string }) => p.code === "OBR");
   await page.goto(`/en/studio/workspace?project=${project.id}`);
@@ -88,7 +88,7 @@ test("configuration export and preview create a draft from matched inventory, le
     (item: { kind: string; building: string }) => item.kind === "RENDER" && item.building === "B1",
   );
   await page.getByLabel("Configuration JSON").setInputFiles({
-    name: "atlas-architecture.json",
+    name: "messaj-architecture.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify({ ...config, views: [view] })),
   });

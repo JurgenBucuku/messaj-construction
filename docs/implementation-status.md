@@ -43,7 +43,7 @@ Browser tests: start the isolated stack and run Playwright against it:
 
     WEB_PORT=13202 API_PORT=18202 DB_PORT=15433 S3_PORT=19002 S3_CONSOLE_PORT=19003 \
     PUBLIC_SITE_URL=http://127.0.0.1:13202 PUBLIC_RATE_LIMIT_PER_MINUTE=300 LOGIN_RATE_LIMIT_PER_MINUTE=300 \
-    docker compose -p atlas-e2e --profile app up -d --build
+    docker compose -p messaj-e2e --profile app up -d --build
     cd apps/web && E2E_BASE_URL=http://127.0.0.1:13202 E2E_API_URL=http://127.0.0.1:18202 \
     PLAYWRIGHT_CHROMIUM_EXECUTABLE="C:/Program Files/Google/Chrome/Application/chrome.exe" npx playwright test
 
@@ -62,7 +62,7 @@ Delivered:
 - Migration 0010.
 - Documentation: `product-backlog.md`, `user-stories.md`, `acceptance-criteria.md`, `client-materials-checklist.md`, `architectural-file-formats.md`, `project-import-guide.md`, `contract-template-guide.md`, `role-permissions.md`, `adr/`, `release-notes.md`.
 
-External dependencies are unchanged: real ATLAS files and templates, a verified CAD converter, the historical sales migration, and Alpha WRITE. No commit, push or deployment was performed.
+External dependencies are unchanged: real MESSAJ CONSTRUCTION files and templates, a verified CAD converter, the historical sales migration, and Alpha WRITE. No commit, push or deployment was performed.
 
 
 ## December 7 scope audit
@@ -73,11 +73,11 @@ Current audit evidence and limitations are in requirements/gap-analysis.md. The 
 
 HEAD 322d57b includes the P00 documents. Only the two confidential transcripts were untracked at entry. The consolidated v2.1 source was not found beside the project or under Downloads. The 53 audited IDs remain the baseline.
 
-Development Compose database atlas on port 5433 was backed up with pg_dump -Fc. The matching volume atlas_miniodata was archived read-only. Private artifacts are outside Git under %LOCALAPPDATA%/AtlasBackups/p01-20261207-214301. PostgreSQL restored into a fresh network-isolated container, revision 0011, one company and three projects. The storage archive extracted 301 files. This was a physical archive of a live storage volume; simultaneous DB/object point-in-time consistency and actual document downloads after recovery remain unverified.
+Development Compose database messaj on port 5433 was backed up with pg_dump -Fc. The matching volume messaj_miniodata was archived read-only. Private artifacts are outside Git under %LOCALAPPDATA%/MessajBackups/p01-20261207-214301. PostgreSQL restored into a fresh network-isolated container, revision 0011, one company and three projects. The storage archive extracted 301 files. This was a physical archive of a live storage volume; simultaneous DB/object point-in-time consistency and actual document downloads after recovery remain unverified.
 
-New PostgreSQL container atlas-p01-tests used a blank atlas_test database on loopback port 49978. Test schema reset and truncate require APP_ENV=test, a PostgreSQL database named atlas_test and explicit ATLAS_DESTRUCTIVE_TEST_URL matching DATABASE_URL. CI opts in on its disposable service. A negative run against a differently named target stopped before connection. Do not configure this opt-in in application environments.
+New PostgreSQL container messaj-p01-tests used a blank messaj_test database on loopback port 49978. Test schema reset and truncate require APP_ENV=test, a PostgreSQL database named messaj_test and explicit MESSAJ_DESTRUCTIVE_TEST_URL matching DATABASE_URL. CI opts in on its disposable service. A negative run against a differently named target stopped before connection. Do not configure this opt-in in application environments.
 
-Pytest 95 passed (94 warnings); Vitest 19 passed. Ruff, Mypy (95 source files), TypeScript, ESLint, Prettier and production build passed. Build requires network font access. Offline alternative: bundle licensed Inter and Fraunces assets plus their exact license files and use next/font/local. Playwright on the pre-existing fictional atlas-e2e stack: 23 passed, 2 failed, 1 did not run. Import preview found 12 existing units instead of 12 new units. Studio timed out at 90 seconds. No baseline assertion was weakened.
+Pytest 95 passed (94 warnings); Vitest 19 passed. Ruff, Mypy (95 source files), TypeScript, ESLint, Prettier and production build passed. Build requires network font access. Offline alternative: bundle licensed Inter and Fraunces assets plus their exact license files and use next/font/local. Playwright on the pre-existing fictional messaj-e2e stack: 23 passed, 2 failed, 1 did not run. Import preview found 12 existing units instead of 12 new units. Studio timed out at 90 seconds. No baseline assertion was weakened.
 
 Alembic check initially proposed dropping rate_windows and changing the encrypted mail column from TEXT. Aligned ORM metadata with the existing migrations; alembic check then reported no new operations, with a warning about circular users/customers foreign keys. No migration file or development data was changed.
 
@@ -87,7 +87,7 @@ P01-B through H remain unaccepted. No isolation grant, public representation, mu
 
 ## P01.2 project-based implementation
 
-P01.2 supersedes the planned operational multi-company architecture. FR-045 retains its ID and now describes one ATLAS organization with project-based work. Company rows remain legal metadata. The public Next.js site is the demo and reference client for the official website. See architecture/external-website-integration.md.
+P01.2 supersedes the planned operational multi-company architecture. FR-045 retains its ID and now describes one MESSAJ CONSTRUCTION organization with project-based work. Company rows remain legal metadata. The public Next.js site is the demo and reference client for the official website. See architecture/external-website-integration.md.
 
 - Migration 0012 adds project grants, the restricted staff flag, property hierarchy constraints and a unique customer-scoped portal request replay key. Existing commercial model remains single-sale. No inferred allocation or ownership rewrite is performed.
 - The project selector resets the current page's project-specific filters. Inventory resolves the selected project and property cards link back to their building and floor. Cards show authorized history and documents and use the approved unit drawing if available.
@@ -110,7 +110,7 @@ The PostgreSQL suite passed 101 tests with 103 warnings and no skips. Ruff, Mypy
 - The property card was checked in Chromium with an authorized Finance login. It rendered sale history, documents and a link to the selected building and floor. Screenshots are in screenshots/p012-property-record.png and screenshots/p012-project-dashboard.png.
 - FR-041, FR-042 and FR-045 remain partial for acceptance because official-site integration and complete project/unit-level operations are still outstanding. The named authoritative v2.1 source remains unavailable. The P01.2 owner clarification was recorded directly under FR-045 while retaining all 53 IDs.
 
-Final browser regression on the fresh, readiness-checked atlas-p012-verified stack passed all 27 tests in 58.5 seconds, including import replay, Studio approval in 14.3 seconds, status-neutral plans, manual payment calculator and project switching. The local fictional preview is http://127.0.0.1:13702 and its API is on port 18702. The snapshot of the status-neutral public detail is screenshots/p012-public-property.png.
+Final browser regression on the fresh, readiness-checked messaj-p012-verified stack passed all 27 tests in 58.5 seconds, including import replay, Studio approval in 14.3 seconds, status-neutral plans, manual payment calculator and project switching. The local fictional preview is http://127.0.0.1:13702 and its API is on port 18702. The snapshot of the status-neutral public detail is screenshots/p012-public-property.png.
 
 ## P01.3 project integrity and security, 8 December 2026
 

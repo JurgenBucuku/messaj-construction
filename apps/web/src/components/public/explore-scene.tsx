@@ -399,7 +399,7 @@ export function ExploreScene({
             <path d="M6 27h20" />
           </svg>
           <span>
-            <b>Atlas</b>
+            <b>Messaj Construction</b>
             <small>Residence</small>
           </span>
         </Link>

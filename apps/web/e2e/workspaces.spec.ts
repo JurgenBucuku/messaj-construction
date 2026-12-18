@@ -11,11 +11,11 @@ mkdirSync(evidence, { recursive: true });
 
 async function signIn(request: APIRequestContext, page: Page, role: string) {
   const res = await request.post(api + "/auth/login", {
-    form: { username: role + "@atlas.demo", password: "demo123" },
+    form: { username: role + "@messaj.demo", password: "demo123" },
   });
   expect(res.status()).toBe(200);
   const token = (await res.json()).access_token;
-  await page.context().addCookies([{ name: "atlas_token", value: token, url: web }]);
+  await page.context().addCookies([{ name: "messaj_token", value: token, url: web }]);
   return { Authorization: "Bearer " + token };
 }
 
@@ -168,7 +168,7 @@ test("reservation login, assignment, commercial review and portal", async ({ pag
   await page.goto("/en/apartments/" + unit.id);
   const login = page.locator('a[href*="/login?next="]').first();
   await login.click();
-  await page.locator("input[name=email]").first().fill("customer@atlas.demo");
+  await page.locator("input[name=email]").first().fill("customer@messaj.demo");
   await page.locator("input[name=password]").first().fill("demo123");
   await page
     .locator("form")

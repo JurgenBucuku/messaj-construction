@@ -1552,7 +1552,7 @@ def _pdf_meta(db: Db, a: Asset, internal: bool) -> pdf.PdfMeta:
             if internal
             else "",
         ],
-        footer=f"{a.filename} · ATLAS" if internal else "ATLAS",
+        footer=f"{a.filename} · MESSAJ CONSTRUCTION" if internal else "MESSAJ CONSTRUCTION",
         illustrative=a.illustrative,
         internal=internal,
         created_at=(a.reviewed_at or a.created_at) if internal else None,
@@ -1593,7 +1593,7 @@ def _pdf_response(db: Db, a: Asset, m: MediaAsset, internal: bool) -> Response:
         )
     except pdf.UnsupportedDrawing as exc:
         raise DomainError("pdf.unsupported", 409) from exc
-    stem = (Path(a.filename).stem or "plan") if internal else "ATLAS-plan"
+    stem = (Path(a.filename).stem or "plan") if internal else "MESSAJ CONSTRUCTION-plan"
     return Response(
         body,
         media_type="application/pdf",
@@ -1805,7 +1805,7 @@ def apartment_presentation(unit_id: uuid.UUID, db: Db, request: Request) -> Resp
                 )
             ),
         ],
-        footer=f"{unit.project_code} · {unit.code} · ATLAS",
+        footer=f"{unit.project_code} · {unit.code} · MESSAJ CONSTRUCTION",
         presentation_notice=(
             "Marketing presentation · No engineering or legal certification"
             if english
@@ -1841,7 +1841,7 @@ def apartment_presentation(unit_id: uuid.UUID, db: Db, request: Request) -> Resp
     if body is None:
         meta.illustrative = False
         body = pdf.summary_pdf(meta)
-    filename = quote(f"ATLAS-{unit.code}-presentation.pdf", safe="")
+    filename = quote(f"MESSAJ CONSTRUCTION-{unit.code}-presentation.pdf", safe="")
     return Response(
         body,
         media_type="application/pdf",

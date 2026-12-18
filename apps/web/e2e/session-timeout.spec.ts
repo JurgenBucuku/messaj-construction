@@ -12,7 +12,7 @@ test("browser activity renews an active session and a failed deadline check retu
   if (!shortIdle) await page.clock.install();
   await page.goto("/en/login");
   const form = page.locator("form").filter({ has: page.locator('input[autocomplete="username"]') });
-  await form.getByRole("textbox", { name: "Email" }).fill("admin@atlas.demo");
+  await form.getByRole("textbox", { name: "Email" }).fill("admin@messaj.demo");
   await form.locator('input[name="password"]').fill("demo123");
   await form.getByRole("button", { name: "Enter the platform" }).click();
   await expect(page).not.toHaveURL(/\/login/);
@@ -39,7 +39,7 @@ test("browser activity renews an active session and a failed deadline check retu
 
   if (!shortIdle) {
     // Revoke the test login server-side and accelerate the browser's scheduled check.
-    const auth = (await page.context().cookies(web)).find((cookie) => cookie.name === "atlas_token");
+    const auth = (await page.context().cookies(web)).find((cookie) => cookie.name === "messaj_token");
     expect(auth).toBeDefined();
     const logout = await request.post(api + "/auth/logout", {
       headers: { Authorization: `Bearer ${auth!.value}` },

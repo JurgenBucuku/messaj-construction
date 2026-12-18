@@ -934,7 +934,7 @@ def export_report(
     title = _title(key)
     sub = _subtitle(db, f)
     stamp = f"{datetime.now(UTC):%Y%m%d}"
-    name = f"atlas-{key}-{stamp}.{fmt}"
+    name = f"messaj-{key}-{stamp}.{fmt}"
     if fmt == "xlsx":
         body = to_xlsx(title, sub, rep.columns, rep.rows, rep.totals)
         media = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"

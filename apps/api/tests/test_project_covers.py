@@ -21,9 +21,9 @@ def _user(db: Session, email: str) -> User:
 def test_erp_cover_matches_public_and_can_be_changed(client: TestClient, db: Session) -> None:
     seed(db)
     seed_architecture(db)
-    admin = _user(db, "admin@atlas.demo")
-    manager = _user(db, "manager@atlas.demo")
-    agent = _user(db, "agent@atlas.demo")
+    admin = _user(db, "admin@messaj.demo")
+    manager = _user(db, "manager@messaj.demo")
+    agent = _user(db, "agent@messaj.demo")
 
     erp = client.get(f"{API}/projects/covers", headers=_h(agent))
     assert erp.status_code == 200

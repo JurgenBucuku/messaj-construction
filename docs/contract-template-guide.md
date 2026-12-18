@@ -32,7 +32,7 @@ Write placeholders as `{{ name }}`. Spaces inside the braces are allowed. Any na
 
 ## Preparing a template in Word
 
-1. Start from ATLAS's approved contract text.
+1. Start from MESSAJ CONSTRUCTION's approved contract text.
 2. Type each placeholder in one go (for example `{{ unit.code }}`). If Word splits a placeholder into several formatting runs, it still works: the whole paragraph is read as one text.
 3. Formatting of the paragraph that holds a placeholder is taken from the first run of that paragraph. Keep a placeholder's paragraph in a single format if exact formatting matters.
 4. Upload, check the **Preview** (placeholders are shown as `[name]`), then **Activate**.

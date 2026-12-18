@@ -14,16 +14,16 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_env: Literal["development", "test", "staging", "production"] = "development"
-    app_name: str = "Atlas Real Estate API"
+    app_name: str = "Messaj Construction API"
     api_prefix: str = "/api/v1"
 
-    database_url: str = "postgresql+psycopg://atlas:atlas@localhost:5440/atlas"
+    database_url: str = "postgresql+psycopg://messaj:messaj@localhost:5440/messaj"
 
     jwt_secret: str = DEV_SECRET
     mail_mode: Literal["disabled", "catcher", "smtp"] = "disabled"
     mail_encryption_key: str | None = None
     mail_public_url: str = "http://localhost:3410"
-    mail_sender: str = "atlas@example.invalid"
+    mail_sender: str = "messaj@example.invalid"
     smtp_host: str = "mailpit"
     smtp_port: int = 1025
     smtp_user: str | None = None
@@ -40,9 +40,9 @@ class Settings(BaseSettings):
 
     s3_endpoint_url: str | None = "http://localhost:9410"
     s3_region: str = "eu-central-1"
-    s3_access_key: str = "atlas"
-    s3_secret_key: str = "atlas-secret"  # noqa: S105
-    s3_bucket: str = "atlas-media"
+    s3_access_key: str = "messaj"
+    s3_secret_key: str = "messaj-secret"  # noqa: S105
+    s3_bucket: str = "messaj-media"
 
     # Reservation policy (R11)
     reservation_default_days: int = 7

@@ -314,7 +314,7 @@ def test_portal_seed_is_additive_and_leaves_inventory_alone(
     seed_portal(db)
     seed_portal(db)  # second run changes nothing
 
-    user = db.scalar(select(User).where(User.email == "customer@atlas.demo"))
+    user = db.scalar(select(User).where(User.email == "customer@messaj.demo"))
     assert user is not None and user.role == Role.CUSTOMER
     assert user.customer_id is not None and user.email_verified_at is not None
     reqs = list(db.scalars(select(CustomerRequest)))

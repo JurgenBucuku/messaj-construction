@@ -50,7 +50,7 @@ export default async function PortalLayout({ children, params }: LayoutProps<"/[
               </svg>
             </span>
             <span className="leading-tight">
-              <b className="font-display block text-lg font-semibold tracking-wide">ATLAS</b>
+              <b className="font-display block text-lg font-semibold tracking-wide">MESSAJ CONSTRUCTION</b>
               <small className="block text-[10.5px] font-bold tracking-[0.14em] text-muted-foreground uppercase">
                 {t("portal.title")}
               </small>

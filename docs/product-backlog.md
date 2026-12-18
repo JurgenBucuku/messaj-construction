@@ -8,8 +8,8 @@
 | Studio tree, canvas, inspection, independent views and reviewed SVG import | Local implementation |
 | Explorer, apartment sheets, inventory synchronization and JSON configuration | Local implementation |
 | Engineering decisions, design references, construction issues and audited restoration | Local implementation |
-| Verify permitted document destinations and role assignments with ATLAS | Pending client policy |
-| Run a representative project using ATLAS source drawings and benchmark on client devices | Pending client files |
+| Verify permitted document destinations and role assignments with MESSAJ CONSTRUCTION | Pending client policy |
+| Run a representative project using MESSAJ CONSTRUCTION source drawings and benchmark on client devices | Pending client files |
 | Reconcile all 53 FR identifiers against the authoritative v2.1 source | Blocked by missing source document |
 | Validate CAD conversion, if commissioned, with verified tooling and reference files | Deferred |
 
@@ -42,9 +42,9 @@ Status as of 6 December 2026. Order = priority. "Done" means it meets the Defini
 | 12 | Project readiness dashboard and export | Onboarding | P1 | Done |
 | 13 | Browser tests: V8 flow, clearing, onboarding, negatives | Quality | P1 | Done (25 Playwright tests) |
 | 14 | Scrum and client documentation | Quality | P1 | Done |
-| 15 | CAD (DWG/DXF) conversion adapter with a verified converter | Onboarding | Later | **Blocked**: needs a licensed, verified converter and ATLAS's real files |
-| 16 | Real ATLAS architectural files, renders and contract templates | Onboarding | — | **External dependency** |
-| 17 | Historical sales migration workflow (reserved/sold units with agreements and payments) | Onboarding | Next | Not started; needs data from ATLAS |
+| 15 | CAD (DWG/DXF) conversion adapter with a verified converter | Onboarding | Later | **Blocked**: needs a licensed, verified converter and MESSAJ CONSTRUCTION's real files |
+| 16 | Real MESSAJ CONSTRUCTION architectural files, renders and contract templates | Onboarding | — | **External dependency** |
+| 17 | Historical sales migration workflow (reserved/sold units with agreements and payments) | Onboarding | Next | Not started; needs data from MESSAJ CONSTRUCTION |
 | 18 | Alpha WRITE (sales, collections, clearing documents) | FR-022 | Later | **Blocked**: authorization and verified test environment |
 | 19 | Multi-page original PDFs per floor; per-asset page selection | FR-019 | Later | Not started |
 | 20 | Background (asynchronous) processing for very large uploads | Onboarding | Later | Not started; current limits are in-memory |

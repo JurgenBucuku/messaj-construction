@@ -182,7 +182,7 @@ export default async function AlphaPage({ params, searchParams }: PageProps<"/[l
                   <tr>
                     <Th>{t("common.customer")}</Th>
                     <Th>{t("alpha.externalCode")}</Th>
-                    <Th className="text-right">{t("alpha.atlasBalance")}</Th>
+                    <Th className="text-right">{t("alpha.messajBalance")}</Th>
                     <Th className="text-right">{t("alpha.alphaBalance")}</Th>
                     <Th className="text-right">{t("alpha.difference")}</Th>
                     <Th>{t("inventory.status")}</Th>
@@ -198,7 +198,7 @@ export default async function AlphaPage({ params, searchParams }: PageProps<"/[l
                         {l.detail && <p className="text-xs text-muted-foreground">{l.detail}</p>}
                       </Td>
                       <Td className="tabular">{l.external_code ?? "—"}</Td>
-                      <Td numeric>{formatEuro(l.atlas_balance, locale)}</Td>
+                      <Td numeric>{formatEuro(l.messaj_balance, locale)}</Td>
                       <Td numeric>{l.alpha_balance === null ? "—" : formatEuro(l.alpha_balance, locale)}</Td>
                       <Td numeric className="font-bold">
                         {l.difference === null ? "—" : formatEuro(l.difference, locale)}
@@ -233,7 +233,7 @@ export default async function AlphaPage({ params, searchParams }: PageProps<"/[l
                     <Th>{t("common.customer")}</Th>
                     <Th>{t("alpha.reference")}</Th>
                     <Th>{t("alpha.externalCode")}</Th>
-                    <Th className="text-right">{t("alpha.atlasBalance")}</Th>
+                    <Th className="text-right">{t("alpha.messajBalance")}</Th>
                     <Th>{t("alpha.lastSynced")}</Th>
                     <Th />
                   </tr>
@@ -250,7 +250,7 @@ export default async function AlphaPage({ params, searchParams }: PageProps<"/[l
                       <Td className="tabular">
                         {m.external_code ?? <Badge status="UNMAPPED">{t("alpha.status.UNMAPPED")}</Badge>}
                       </Td>
-                      <Td numeric>{formatEuro(m.atlas_balance, locale)}</Td>
+                      <Td numeric>{formatEuro(m.messaj_balance, locale)}</Td>
                       <Td>{m.last_synced_at ? formatDateTime(m.last_synced_at, locale) : "—"}</Td>
                       <Td className="text-right">
                         <Modal

@@ -43,7 +43,7 @@ export async function GET(request: Request, ctx: RouteContext<"/api/reports/[key
     headers: {
       "Content-Type": res.headers.get("content-type") ?? "application/octet-stream",
       "Content-Disposition":
-        res.headers.get("content-disposition") ?? `attachment; filename="atlas-${key}.${fmt}"`,
+        res.headers.get("content-disposition") ?? `attachment; filename="messaj-${key}.${fmt}"`,
       "Cache-Control": "private, no-store",
     },
   });

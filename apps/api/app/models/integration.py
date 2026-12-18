@@ -94,7 +94,7 @@ class SyncRun(UUIDPk, Timestamps, Base):
 
 
 class ReconciliationLine(UUIDPk, Base):
-    """Atlas vs Alpha customer balance for one run.
+    """Messaj Construction vs Alpha customer balance for one run.
 
     status: MATCH | DIFFERENCE | UNMAPPED | REMOTE_STATUS_UNKNOWN
     """
@@ -104,7 +104,7 @@ class ReconciliationLine(UUIDPk, Base):
     run_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("integration_sync_runs.id"), index=True)
     customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("customers.id"), index=True)
     external_code: Mapped[str | None] = mapped_column(String(128))
-    atlas_balance: Mapped[Decimal]
+    messaj_balance: Mapped[Decimal]
     alpha_balance: Mapped[Decimal | None]
     difference: Mapped[Decimal | None]
     status: Mapped[str] = mapped_column(String(32))

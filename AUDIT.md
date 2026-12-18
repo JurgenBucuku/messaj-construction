@@ -1,4 +1,4 @@
-# AUDIT.md — Auditim sigurie i repository-t Atlas
+# AUDIT.md — Auditim sigurie i repository-t Messaj Construction
 
 - **Data:** 2026-12-11
 - **Modaliteti:** vetëm-lexim. Nuk u modifikua kodi, nuk u bë commit/push. Skedarët e krijuar: `AUDIT.md` dhe `scripts/audit/route_matrix.py`.
@@ -8,7 +8,7 @@
 - **Sekretet:** nuk u printua asnjë vlerë. Skedari `.env` ekziston lokalisht (jo i gjurmuar nga git); u kontrollua vetëm nëse vlerat janë placeholder-ët e njohur.
 - **Shtrirja:** puna u bë mbi *working tree*, jo mbi `HEAD`. Shih gjetjen F-12.
 
-- **Vazhdimi:** shih `ATTACK_REVIEW.md` (seksioni K, 16 klasa sulmesh, me teste lokale në `apps/api/tests/security/`). Gjetjet e reja: K-01…K-11. **Vëzhgim i ri:** konteineri `atlas-devtunnel-tunnel-1` ishte aktiv gjatë auditimit (shih F-01).
+- **Vazhdimi:** shih `ATTACK_REVIEW.md` (seksioni K, 16 klasa sulmesh, me teste lokale në `apps/api/tests/security/`). Gjetjet e reja: K-01…K-11. **Vëzhgim i ri:** konteineri `messaj-devtunnel-tunnel-1` ishte aktiv gjatë auditimit (shih F-01).
 
 ---
 
@@ -39,9 +39,9 @@ Rreziqet kryesore janë në **konfigurim, operim dhe kufijtë e infrastrukturës
 
 | Shërbim | Teknologji | Porti (host) | Shënim |
 |---|---|---|---|
-| `web` | Next.js 16.4.6, React 19.3, next-intl | 3002 | Server Actions + route handlers që proxy-jnë drejt API-t; cookie `atlas_token` (httpOnly, sameSite=lax) |
+| `web` | Next.js 16.4.6, React 19.3, next-intl | 3002 | Server Actions + route handlers që proxy-jnë drejt API-t; cookie `messaj_token` (httpOnly, sameSite=lax) |
 | `api` | FastAPI 0.165, SQLAlchemy 2, Alembic, uvicorn | 8002 | Mbi 195 rrugë nën `/api/v1`; JWT HS256 + tabelë `login_sessions` |
-| `db` | PostgreSQL 16 | 5433 | `init.sql` krijon edhe `atlas_test` |
+| `db` | PostgreSQL 16 | 5433 | `init.sql` krijon edhe `messaj_test` |
 | `minio` | MinIO (`cgr.dev/chainguard/minio:latest`) | 9002 / 9003 | Bucket privat (`mc anonymous set none`) |
 | `mailpit` | profil `mail` | 127.0.0.1:8025 | Vetëm lokal |
 | `tunnel` | cloudflared (`infra/dev-tunnel`) | — | Ekspozon vetëm `web`, jo API/DB/MinIO |
@@ -81,7 +81,7 @@ Rreziqet kryesore janë në **konfigurim, operim dhe kufijtë e infrastrukturës
 
 | Zona | Statusi | Shënim i shkurtër |
 |---|---|---|
-| A. Sekrete dhe kredenciale | **PARTIAL** | Asnjë sekret real në kod/histori (skanim me regex, jo gitleaks). Por vlera parazgjedhëse të dobëta (`atlas/atlas`, `demo123`) në compose dhe seed; `.env` lokal përdor placeholder-ët. |
+| A. Sekrete dhe kredenciale | **PARTIAL** | Asnjë sekret real në kod/histori (skanim me regex, jo gitleaks). Por vlera parazgjedhëse të dobëta (`messaj/messaj`, `demo123`) në compose dhe seed; `.env` lokal përdor placeholder-ët. |
 | B. Autentikim dhe sesione | **PARTIAL** | bcrypt, sesione të revokueshme, idle timeout, reset me token të hash-uar: mirë. MFA jo i detyrueshëm; nuk ka kyçje për llogari; 500 për fjalëkalim >72 bajt. |
 | C. Autorizim dhe RBAC | **PASS (me rezerva)** | 100% e rrugëve kanë guard server-side; scoping i fortë. Mungon test automatik që mbulon *çdo* rrugë × rol. |
 | D. Input dhe web security | **PARTIAL** | Validim, SVG, DOCX, XML: shumë mirë. Mungojnë CSP/HSTS/X-Frame-Options në web; CSV pa mbrojtje formula; skaner `basic` si parazgjedhje. |
@@ -106,7 +106,7 @@ Asnjë.
 
 #### F-01 — Seed demo me fjalëkalime të njohura në çdo start të stack-ut + tunel publik
 - **Vendndodhja:** `docker-compose.yml:59`, `apps/api/app/seed.py:21`, `seed.py:1360`, `infra/dev-tunnel/start.ps1`, `.env` (lokal).
-- **Ndikim:** `docker compose up` ekzekuton `python -m app.seed` në çdo start. Krijon 6 përdorues staff (përfshirë `admin@atlas.demo`) me fjalëkalim `demo123`. Guard-i refuzon vetëm `APP_ENV=production` (`seed.py:1360`); në `staging` seed-i lejohet. Skripti `start.ps1` hap një URL publik `trycloudflare.com` mbi të njëjtin stack. Rezultat: kushdo që merr URL-në mund të hyjë si Admin. Në `.env` lokal, `JWT_SECRET` është placeholder-i i njohur. Falsifikimi i JWT-së bllokohet nga kërkesa për rresht `login_sessions` me `jti` të vlefshëm, por kjo është mbrojtje dytësore.
+- **Ndikim:** `docker compose up` ekzekuton `python -m app.seed` në çdo start. Krijon 6 përdorues staff (përfshirë `admin@messaj.demo`) me fjalëkalim `demo123`. Guard-i refuzon vetëm `APP_ENV=production` (`seed.py:1360`); në `staging` seed-i lejohet. Skripti `start.ps1` hap një URL publik `trycloudflare.com` mbi të njëjtin stack. Rezultat: kushdo që merr URL-në mund të hyjë si Admin. Në `.env` lokal, `JWT_SECRET` është placeholder-i i njohur. Falsifikimi i JWT-së bllokohet nga kërkesa për rresht `login_sessions` me `jti` të vlefshëm, por kjo është mbrojtje dytësore.
 - **Evidencë (e maskuar):** `command: ["sh","-c","alembic upgrade head && python -m app.seed && uvicorn …"]`; `DEMO_PASSWORD = "<6 shkronja>"`; `.env: JWT_SECRET=<placeholder i njohur>`.
 - **Zgjidhje:** (1) Seed-i të nisë vetëm me flag të qartë (`SEED_DEMO=true`), jo në `command` të parazgjedhur. (2) Refuzo seed-in kur `APP_ENV` nuk është `development`/`test`, ose kur `PUBLIC_SITE_URL` nuk është localhost. (3) `start.ps1` të refuzojë nisjen nëse admin demo ekziston, ose të kërkojë konfirmim dhe fjalëkalime të rastësishme të gjeneruara për sesionin. (4) Gjenero `JWT_SECRET` të rastësishëm në `.env` lokal.
 - **Përpjekje:** 2–4 orë.
@@ -162,7 +162,7 @@ Asnjë.
 - **Përpjekje:** 1–2 orë.
 
 #### F-10 — Konfigurimi i compose ekspozon DB, MinIO dhe API në të gjitha ndërfaqet me kredenciale default
-- **Vendndodhja:** `docker-compose.yml:13` (Postgres), `:28` (MinIO + console), `:60` (API), default `atlas/atlas`, `atlas/atlas-secret`; `:23, :32` imazhe `:latest`; asnjë `healthcheck`/`mem_limit` për `api`/`web`/`minio`; `apps/api/Dockerfile` dhe `apps/web/Dockerfile` pa `HEALTHCHECK`.
+- **Vendndodhja:** `docker-compose.yml:13` (Postgres), `:28` (MinIO + console), `:60` (API), default `messaj/messaj`, `messaj/messaj-secret`; `:23, :32` imazhe `:latest`; asnjë `healthcheck`/`mem_limit` për `api`/`web`/`minio`; `apps/api/Dockerfile` dhe `apps/web/Dockerfile` pa `HEALTHCHECK`.
 - **Ndikim:** Në rrjet të përbashkët (zyrë, kafene) çdo pajisje arrin Postgres dhe konsolën MinIO me fjalëkalime të njohura. Kjo është konfigurim zhvillimi, por README/CLAUDE.md e prezantojnë si mënyrën standarde të nisjes.
 - **Zgjidhje:** `127.0.0.1:${DB_PORT}:5432`, e njëjta për MinIO/API. Pin i imazheve me version+digest. `healthcheck` për `api` (`/health`) dhe `web`. Fjalëkalime të detyrueshme në `.env` për çdo mjedis jashtë dev. Skedar i veçantë `docker-compose.prod.yml` pa porte DB.
 - **Përpjekje:** 3–4 orë.
@@ -175,8 +175,8 @@ Asnjë.
 
 #### F-12 — Pjesë kritike të kodit janë të pa-commit-uara; CI nuk i ka testuar
 - **Vendndodhja:** `git status`: >50 skedarë të modifikuar dhe të pagjurmuar, përfshirë `apps/api/app/modules/design/{configuration,lifecycle,geometry,svg_import,technical}.py`, migrimet `20261209_0014`–`0017` (përfshirë `login_sessions` që mban kontrollin e sesionit), `tests/test_login_sessions.py`, `tests/test_p04_architecture.py`. `main.py` (i modifikuar) importon `design.configuration` dhe `design.lifecycle`, të cilat nuk ekzistojnë në `HEAD`.
-- **Ndikim:** `HEAD` dhe kodi i auditimit nuk janë i njëjti. Kontrolli i sesionit, të cilin ky raport e vlerëson si pozitiv, ekziston vetëm në working tree. Një `git clone` + build nga `main` nuk përputhet me atë që po përdoret. Gjithashtu skedarët `Atlas.txt`/`Atlas2.txt` (transkripte takimesh) janë të pagjurmuar dhe rrezikojnë të hyjnë në commit me `git add .`.
-- **Zgjidhje:** Commit/PR i shpejtë për ndryshimet; shto `Atlas*.txt` në `.gitignore` ose zhvendosi jashtë repo-s; kërko CI të gjelbër para merge.
+- **Ndikim:** `HEAD` dhe kodi i auditimit nuk janë i njëjti. Kontrolli i sesionit, të cilin ky raport e vlerëson si pozitiv, ekziston vetëm në working tree. Një `git clone` + build nga `main` nuk përputhet me atë që po përdoret. Gjithashtu skedarët `Messaj Construction.txt`/`Messaj Construction2.txt` (transkripte takimesh) janë të pagjurmuar dhe rrezikojnë të hyjnë në commit me `git add .`.
+- **Zgjidhje:** Commit/PR i shpejtë për ndryshimet; shto `Messaj Construction*.txt` në `.gitignore` ose zhvendosi jashtë repo-s; kërko CI të gjelbër para merge.
 - **Përpjekje:** 1–2 orë.
 
 #### F-13 — Observabilitet i pamjaftueshëm
@@ -229,7 +229,7 @@ Këto janë të rëndësishme për të mos u prishur në ndryshime të ardhshme:
 | 5 | `csv_safe()` në të gjitha eksportet | F-08 | 2 orë |
 | 6 | Pre-hash ose kufi 72 bajt për fjalëkalimin | F-09 | 1 orë |
 | 7 | Header-a bazë (`X-Frame-Options`, `nosniff`, `Referrer-Policy`, HSTS) në `next.config.ts` | F-06 | 1 orë |
-| 8 | Commit i ndryshimeve të mbetura; `.gitignore` për `Atlas*.txt` | F-12 | 1 orë |
+| 8 | Commit i ndryshimeve të mbetura; `.gitignore` për `Messaj Construction*.txt` | F-12 | 1 orë |
 | 9 | `session_version += 1` kur Admin ndryshon fjalëkalim/deaktivizon | F-15 | 1 orë |
 
 ### Plani 30-ditor
@@ -283,7 +283,7 @@ Këto janë të rëndësishme për të mos u prishur në ndryshime të ardhshme:
 
 Këto nuk ishin në prompt-in origjinal. U trajtuan sipas mundësisë; ato që s'u kontrolluan janë shënuar.
 
-| # | Zona | Pse ka rëndësi për Atlas | Gjendja |
+| # | Zona | Pse ka rëndësi për Messaj Construction | Gjendja |
 |---|---|---|---|
 | K | **Sipërfaqja anonime** (faqja publike, `/public/*`, `POST /inquiries`, regjistrimi) | Pa autentikim, e hapur për spam, enumerim njësish, skrapim çmimesh. | Rate-limit ekziston (por shih F-03). Çmimet nuk ekspozohen si parazgjedhje. **Needs verification:** enumerimi i `/public/units/{id}` për njësi të pa-publikuara. |
 | L | **Mass assignment / fusha të ndjeshme në PATCH** | `PATCH /customers/{id}` ndryshon çdo fushë të `CustomerIn` (`crm/router.py:273-282`). | Skema është e kufizuar; **needs verification** që `owner_id`, `company_id` s'janë në `CustomerIn`. |
@@ -294,7 +294,7 @@ Këto nuk ishin në prompt-in origjinal. U trajtuan sipas mundësisë; ato që s
 | Q | **Menaxhimi i sekreteve dhe rotullimi** | Disa çelësa ndërvarësh (JWT, MFA, mail, S3, Alpha). | Vetëm validim për `JWT_SECRET`. Shih seksionin 7. |
 | R | **CSRF dhe Server Actions** | Cookie `sameSite=lax` + Server Actions të Next kontrollojnë `Origin`; route handlers `POST` te `/api/onboarding/*` nuk kanë token CSRF. | Mbrojtja mbështetet te `sameSite=lax` (POST nga site tjetër nuk dërgon cookie). **Needs verification:** `serverActions.allowedOrigins` pas proxy-t; mbrojtje shtesë me kontroll `Origin` në handler-at POST. |
 | S | **Rënie e shërbimit dhe abuzim burimesh** | Ngarkime deri 150 MB (video) lexohen në memorie (`file.file.read(limit+1)`), pa limit për kërkesa të njëkohshme. | Kufijtë për skedar ekzistojnë; nuk ka limit global/konkurrent. |
-| T | **Mjedisi i zhvillimit/AI** | Skedarë të gjeneruar nga mjete AI hyjnë në repo (`CLAUDE.md`); `Atlas*.txt` transkripte me përmbajtje klienti. | Mos vendos të dhëna reale klientësh në prompt/mjete të jashtme; shih F-12. |
+| T | **Mjedisi i zhvillimit/AI** | Skedarë të gjeneruar nga mjete AI hyjnë në repo (`CLAUDE.md`); `Messaj Construction*.txt` transkripte me përmbajtje klienti. | Mos vendos të dhëna reale klientësh në prompt/mjete të jashtme; shih F-12. |
 | U | **Plani i incidentit** | Kush njoftohet, si revokohen sesionet masivisht, si izolohet Alpha. | Mungon runbook. Kill-switch ekziston pjesërisht: `ALPHA_MODE=disabled`, `session_version`. |
 
 ---

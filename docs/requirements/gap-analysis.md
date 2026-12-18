@@ -9,7 +9,7 @@
 | Overlap, invalid boundaries or missing mapping could reach publication | Fixed by topology checks, expected scope and audited exclusions. |
 | Technical approvals and site issues were absent | Implemented with revision-specific decisions, exact construction file IDs, named recipients, supersession and receipt. |
 | Live official website and production delivery controls | Pending authorized integration and infrastructure verification. |
-| Approved architectural files, acceptance policies and authoritative v2.1 | Pending ATLAS. Customer-restricted downloads remain private until delivery rules are agreed. |
+| Approved architectural files, acceptance policies and authoritative v2.1 | Pending MESSAJ CONSTRUCTION. Customer-restricted downloads remain private until delivery rules are agreed. |
 
 The [implementation report](../p04-implementation-report.md) distinguishes technical evidence from open client decisions. Earlier sections preserve the original audit context.
 
@@ -28,7 +28,7 @@ Baseline main at 7f92327. Local tracking ref lagged one commit. Two untracked pr
 
 ### Validation, 7 December 2026
 
-Ruff check passed. Mypy failed to import its compiled module under Windows Application Control. Pytest 30 passed, 65 skipped with DB deliberately unreachable because conftest.py downgrades schema and truncates data. Vitest 19 passed. ESLint and TypeScript passed. Production build passed with font access after the offline attempt failed. Six read-only Playwright tests passed on atlas-e2e, including facade navigation, appearance, comparison and plan download. Mutating browser tests were excluded. Running stack image parity with HEAD was not verified. Prior implementation reports are historical evidence only.
+Ruff check passed. Mypy failed to import its compiled module under Windows Application Control. Pytest 30 passed, 65 skipped with DB deliberately unreachable because conftest.py downgrades schema and truncates data. Vitest 19 passed. ESLint and TypeScript passed. Production build passed with font access after the offline attempt failed. Six read-only Playwright tests passed on messaj-e2e, including facade navigation, appearance, comparison and plan download. Mutating browser tests were excluded. Running stack image parity with HEAD was not verified. Prior implementation reports are historical evidence only.
 
 
 ## P01.2

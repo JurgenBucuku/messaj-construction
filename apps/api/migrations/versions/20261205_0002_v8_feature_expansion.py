@@ -386,7 +386,7 @@ def upgrade() -> None:
         sa.Column("run_id", sa.UUID(), sa.ForeignKey("integration_sync_runs.id"), nullable=False),
         sa.Column("customer_id", sa.UUID(), sa.ForeignKey("customers.id"), nullable=False),
         sa.Column("external_code", sa.String(128), nullable=True),
-        sa.Column("atlas_balance", MONEY, nullable=False),
+        sa.Column("messaj_balance", MONEY, nullable=False),
         sa.Column("alpha_balance", MONEY, nullable=True),
         sa.Column("difference", MONEY, nullable=True),
         sa.Column("status", sa.String(32), nullable=False),

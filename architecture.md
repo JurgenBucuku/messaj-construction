@@ -1,10 +1,10 @@
-# Atlas Real Estate Management — Architecture
+# Messaj Construction Management — Architecture
 
 > Version 0.1 · 22 Nov 2026 · Phase I (Analysis & Design) baseline. Living document: update it in the same merge request as any change it describes.
 
 ## Përmbledhje (shqip)
 
-**Atlas** ndërtohet si një **monolit modular**: një API e vetme FastAPI me module të ndara qartë (Katalog & Media, Inventar, CRM, Rezervime, Shitje & Kontrata, Arkëtime, Njoftime, Ndryshime planimetrish, Raportim, Identitet & Audit, Integrim Alpha) dhe një frontend Next.js. Kjo është zgjidhja e duhur për 10–20 përdorues dhe ~500 njësi; modulet mund të ndahen më vonë pa rishkruar domain-in.
+**Messaj Construction** ndërtohet si një **monolit modular**: një API e vetme FastAPI me module të ndara qartë (Katalog & Media, Inventar, CRM, Rezervime, Shitje & Kontrata, Arkëtime, Njoftime, Ndryshime planimetrish, Raportim, Identitet & Audit, Integrim Alpha) dhe një frontend Next.js. Kjo është zgjidhja e duhur për 10–20 përdorues dhe ~500 njësi; modulet mund të ndahen më vonë pa rishkruar domain-in.
 
 Vendimet kryesore:
 
@@ -21,7 +21,7 @@ Vendimet kryesore:
 
 ## 1. Context and goals
 
-Atlas is a bilingual (Albanian/English) ERP + CRM for a construction and real-estate developer. It covers the 13 client requirements (R01–R13) from proposal v3.0 and must be delivered as a production-ready MVP in ~14 weeks (Phase I: 2 weeks analysis/design, Phase II: 8 weeks build, Phase III: 4 weeks UAT/deploy), with Sprint Reviews every two weeks on STAGING.
+Messaj Construction is a bilingual (Albanian/English) ERP + CRM for a construction and real-estate developer. It covers the 13 client requirements (R01–R13) from proposal v3.0 and must be delivered as a production-ready MVP in ~14 weeks (Phase I: 2 weeks analysis/design, Phase II: 8 weeks build, Phase III: 4 weeks UAT/deploy), with Sprint Reviews every two weeks on STAGING.
 
 Initial scale (proposal §1.2): one company, 3–5 projects, 10–20 users, ~500 units. Non-functional targets (§12.1): 99.5% monthly availability, p95 < 500 ms on common reads, RPO ≤ 24 h, RTO ≤ 8 h, 100% of critical actions audited, zero real data in STAGING.
 
@@ -70,7 +70,7 @@ Initial scale (proposal §1.2): one company, 3–5 projects, 10–20 users, ~500
 ### 2.1 Repository layout
 
 ```
-atlas/
+messaj/
 ├── apps/
 │   ├── api/                      FastAPI service
 │   │   ├── app/

@@ -2,7 +2,7 @@
 
 uv run python -m app.seed            # idempotent and additive: each step skips if present
 uv run python -m app.seed --reset    # development/staging only: wipes ALL app data first,
-                                     # requires ATLAS_RESET_CONFIRM=delete-demo-data
+                                     # requires MESSAJ_RESET_CONFIRM=delete-demo-data
 """
 
 import random
@@ -20,12 +20,12 @@ from app.models.catalog import ProjectStatus, UnitStatus
 
 DEMO_PASSWORD = "demo123"
 DEMO_USERS = [
-    (Role.ADMIN, "admin@atlas.demo", "Admin Demo"),
-    (Role.SALES_MANAGER, "manager@atlas.demo", "Menaxher Shitjesh"),
-    (Role.SALES_AGENT, "agent@atlas.demo", "Agjent Shitjesh"),
-    (Role.FINANCE, "finance@atlas.demo", "Financa Demo"),
-    (Role.ARCHITECT, "architect@atlas.demo", "Arkitekt Demo"),
-    (Role.VIEWER, "viewer@atlas.demo", "Shikues Demo"),
+    (Role.ADMIN, "admin@messaj.demo", "Admin Demo"),
+    (Role.SALES_MANAGER, "manager@messaj.demo", "Menaxher Shitjesh"),
+    (Role.SALES_AGENT, "agent@messaj.demo", "Agjent Shitjesh"),
+    (Role.FINANCE, "finance@messaj.demo", "Financa Demo"),
+    (Role.ARCHITECT, "architect@messaj.demo", "Arkitekt Demo"),
+    (Role.VIEWER, "viewer@messaj.demo", "Shikues Demo"),
 ]
 DEMO_PROJECTS = [
     (
@@ -45,11 +45,11 @@ TYPOLOGIES = [("1+1", 58), ("2+1", 86), ("2+1", 92), ("3+1", 124)]
 
 
 def seed(db: Session) -> None:
-    if db.scalar(select(Company).where(Company.name == "Atlas Demo sh.p.k.")):
+    if db.scalar(select(Company).where(Company.name == "Messaj Construction Demo sh.p.k.")):
         print("Demo data already present, skipping.")
         return
     rnd = random.Random(42)
-    company = Company(name="Atlas Demo sh.p.k.", tax_id="L00000000A")
+    company = Company(name="Messaj Construction Demo sh.p.k.", tax_id="L00000000A")
     db.add(company)
     db.flush()
     for role, email, name in DEMO_USERS:
@@ -345,7 +345,7 @@ def seed_v8(db: Session) -> None:
     from app.modules.sales import service as sales
     from app.modules.sales.terms import MethodSplit, ScheduleItem
 
-    company = db.scalar(select(Company).where(Company.name == "Atlas Demo sh.p.k."))
+    company = db.scalar(select(Company).where(Company.name == "Messaj Construction Demo sh.p.k."))
     if company is None:
         return
     rnd = random.Random(8)
@@ -938,7 +938,7 @@ def seed_portal(db: Session) -> None:
     db.commit()
 
     # 2) Demo customer account linked to a customer that holds a live sale.
-    email = "customer@atlas.demo"
+    email = "customer@messaj.demo"
     user = db.scalar(select(User).where(User.email == email))
     if user is None:
         sale = db.scalar(
@@ -1091,10 +1091,10 @@ def seed_architecture(db: Session) -> None:
     from app.models.catalog import ArchitecturalAsset, MediaAsset, MediaKind
     from app.modules.design.assets import inspect_file
 
-    company = db.scalar(select(Company).where(Company.name == "Atlas Demo sh.p.k."))
+    company = db.scalar(select(Company).where(Company.name == "Messaj Construction Demo sh.p.k."))
     if company is None:
         return
-    architect = db.scalar(select(User).where(User.email == "architect@atlas.demo"))
+    architect = db.scalar(select(User).where(User.email == "architect@messaj.demo"))
     photos = Path(__file__).parent / "staging_media"
     projects = list(
         db.scalars(select(Project).where(Project.company_id == company.id).order_by(Project.code))
@@ -1255,9 +1255,9 @@ def seed_website(db: Session) -> None:
         return
     shared = {
         "phone": "+355 4 000 0000",
-        "email": "info@atlas.demo",
+        "email": "info@messaj.demo",
         "office_address": "Rruga Demo 1, Tiranë (adresë fiktive)",
-        "instagram_url": "https://example.com/atlas-demo",
+        "instagram_url": "https://example.com/messaj-demo",
         "show_stats": True,
         "years_experience": 12,
     }
@@ -1267,7 +1267,7 @@ def seed_website(db: Session) -> None:
             "title": "Hapësira për të jetuar. Projekte për të zbuluar.",
             "introduction": "Zbuloni rezidencat tona, nga fasada deri te kati dhe apartamenti — "
             "me disponueshmëri të drejtpërdrejtë nga inventari. (Të dhëna demonstruese.)",
-            "about": "ATLAS zhvillon rezidenca me arkitekturë të kujdesshme dhe hapësira të "
+            "about": "MESSAJ CONSTRUCTION zhvillon rezidenca me arkitekturë të kujdesshme dhe hapësira të "
             "gjelbra. Ky përshkrim është fiktiv dhe shërben për mjedisin demonstrues.",
             "experience": "Përvojë fiktive për mjedisin demonstrues.",
         },
@@ -1276,7 +1276,7 @@ def seed_website(db: Session) -> None:
             "title": "Spaces to live. Projects to discover.",
             "introduction": "Explore our residences from the facade to the floor and the "
             "apartment — with live availability from the inventory. (Demo data.)",
-            "about": "ATLAS develops residences with careful architecture and green spaces. "
+            "about": "MESSAJ CONSTRUCTION develops residences with careful architecture and green spaces. "
             "This description is fictional and used only in the demo environment.",
             "experience": "Fictional experience for the demo environment.",
         },
@@ -1297,7 +1297,7 @@ def seed_templates(db: Session) -> None:
     from app.modules.onboarding import templates
     from app.onboarding_kit import TEMPLATE_LINES, TEMPLATE_TITLES
 
-    company = db.scalar(select(Company).where(Company.name == "Atlas Demo sh.p.k."))
+    company = db.scalar(select(Company).where(Company.name == "Messaj Construction Demo sh.p.k."))
     if company is None or db.scalar(
         select(ContractTemplate.id).where(ContractTemplate.company_id == company.id).limit(1)
     ):
@@ -1343,8 +1343,8 @@ def reset(db: Session) -> None:
     env = get_settings().app_env
     if env not in ("development", "staging"):
         raise SystemExit(f"--reset is only allowed in development/staging (APP_ENV={env}).")
-    if os.environ.get("ATLAS_RESET_CONFIRM") != "delete-demo-data":
-        raise SystemExit("Set ATLAS_RESET_CONFIRM=delete-demo-data to confirm the reset.")
+    if os.environ.get("MESSAJ_RESET_CONFIRM") != "delete-demo-data":
+        raise SystemExit("Set MESSAJ_RESET_CONFIRM=delete-demo-data to confirm the reset.")
     tables = db.scalars(
         text(
             "SELECT tablename FROM pg_tables WHERE schemaname = current_schema() "

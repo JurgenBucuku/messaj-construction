@@ -1,4 +1,4 @@
-# Opens the local Atlas stack on a temporary Cloudflare Quick Tunnel URL (https://*.trycloudflare.com).
+# Opens the local Messaj Construction stack on a temporary Cloudflare Quick Tunnel URL (https://*.trycloudflare.com).
 # Requires: `docker compose up -d` (web container on :3002). Stop with stop.ps1.
 $compose = Join-Path $PSScriptRoot 'docker-compose.yml'
 $urlFile = Join-Path $PSScriptRoot '.public-url.txt'
@@ -10,7 +10,7 @@ if ($running -contains 'tunnel' -and (Test-Path $urlFile)) {
 }
 try {
     Invoke-WebRequest 'http://localhost:3002/' -UseBasicParsing -TimeoutSec 20 | Out-Null
-} catch { throw 'Start Atlas first: docker compose up -d (web on http://localhost:3002).' }
+} catch { throw 'Start Messaj Construction first: docker compose up -d (web on http://localhost:3002).' }
 
 docker compose -f $compose up -d --force-recreate tunnel
 $url = $null
@@ -21,5 +21,5 @@ for ($i = 0; $i -lt 30 -and -not $url; $i++) {
 if (-not $url) { docker compose -f $compose down; throw 'Quick Tunnel did not return a URL.' }
 
 Set-Content -Path $urlFile -Value $url -Encoding ascii
-Write-Host "`nAtlas public URL: $url" -ForegroundColor Yellow
+Write-Host "`nMessaj Construction public URL: $url" -ForegroundColor Yellow
 Write-Host 'Still works locally at http://localhost:3002. Stop with: .\infra\dev-tunnel\stop.ps1'

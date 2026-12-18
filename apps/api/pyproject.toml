@@ -1,7 +1,7 @@
 [project]
-name = "atlas-api"
+name = "messaj-api"
 version = "0.1.0"
-description = "Atlas Real Estate Management - backend API"
+description = "Messaj Construction Management - backend API"
 requires-python = ">=3.12"
 dependencies = [
   "fastapi>=0.115",

@@ -19,7 +19,7 @@ export async function GET(_: Request, ctx: RouteContext<"/api/export/[kind]">) {
     headers: {
       "Content-Type": res.headers.get("content-type") ?? "text/csv; charset=utf-8",
       "Content-Disposition":
-        res.headers.get("content-disposition") ?? `attachment; filename="atlas-${kind}.csv"`,
+        res.headers.get("content-disposition") ?? `attachment; filename="messaj-${kind}.csv"`,
       "Cache-Control": "no-store",
     },
   });

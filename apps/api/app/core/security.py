@@ -21,7 +21,7 @@ from app.models.catalog import Building, Unit
 from app.models.identity import LoginSession, ProjectGrant, UnitGrant, User
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/login", auto_error=False)
-SESSION_ACTIVITY_HEADER = "X-Atlas-Session-Activity"
+SESSION_ACTIVITY_HEADER = "X-Messaj-Session-Activity"
 
 
 def hash_password(password: str) -> str:

@@ -33,11 +33,11 @@ async function read<T = unknown>(response: Awaited<ReturnType<APIRequestContext[
 async function actorSetup(request: APIRequestContext, project: string, role: string, name: string) {
   const admin = await read<{ access_token: string }>(
     await request.post(`${api}/auth/login`, {
-      form: { username: "admin@atlas.demo", password: "demo123" },
+      form: { username: "admin@messaj.demo", password: "demo123" },
     }),
   );
   const headers = { Authorization: `Bearer ${admin.access_token}` };
-  const email = `p04.${role.toLowerCase()}@atlas.demo`;
+  const email = `p04.${role.toLowerCase()}@messaj.demo`;
   const user = await read<{ id: string }>(
     await request.post(`${api}/users`, {
       headers,
@@ -69,7 +69,7 @@ function facade(color: string) {
     <rect x="170" y="49" width="155" height="60" fill="#fafafa" stroke="${color}"/>
     <rect x="62" y="151" width="255" height="60" fill="#fafafa" stroke="${color}"/>
     <rect x="326" y="151" width="48" height="60" fill="#fafafa" stroke="${color}"/>
-    <text x="32" y="254" font-size="10" fill="${color}">ATLAS P04 PILOT - FACADE STUDY</text>`,
+    <text x="32" y="254" font-size="10" fill="${color}">MESSAJ CONSTRUCTION P04 PILOT - FACADE STUDY</text>`,
   );
 }
 
@@ -214,7 +214,7 @@ test("a fictional property is onboarded, mapped, approved and published through 
   request,
 }) => {
   test.setTimeout(180_000);
-  await login(manager, "manager@atlas.demo");
+  await login(manager, "manager@messaj.demo");
   await manager.goto(`${web}/en/projects/import?tab=inventory`);
   await manager.locator('input[type="file"]').setInputFiles(workbook);
   await expect(manager.getByRole("button", { name: "Confirm import" })).toBeVisible();
@@ -227,7 +227,7 @@ test("a fictional property is onboarded, mapped, approved and published through 
     .filter({ hasText: pilot })
     .getAttribute("value"))!;
   const token = (await manager.context().cookies(web)).find(
-    (cookie) => cookie.name === "atlas_token",
+    (cookie) => cookie.name === "messaj_token",
   )!.value;
   const headers = { Authorization: `Bearer ${token}` };
   // Read-only fixture identifiers. Project creation and every business write use the platform UI.
@@ -247,7 +247,7 @@ test("a fictional property is onboarded, mapped, approved and published through 
   const architect = await (await browser.newContext()).newPage();
   const publicPage = await (await browser.newContext()).newPage();
   publicPage.setDefaultTimeout(12000);
-  await login(architect, "architect@atlas.demo");
+  await login(architect, "architect@messaj.demo");
   const north = await upload(architect, project, building.id, {
     name: "pilot-north.svg",
     kind: "RENDER",
@@ -449,7 +449,7 @@ test("a fictional property is onboarded, mapped, approved and published through 
   await photo(publicPage, "replacement");
 
   const viewer = await (await browser.newContext()).newPage();
-  await login(viewer, "viewer@atlas.demo");
+  await login(viewer, "viewer@messaj.demo");
   expect((await viewer.request.get(`${web}/api/architecture/${technical}?draft`)).status()).toBe(404);
 });
 

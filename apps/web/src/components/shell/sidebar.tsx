@@ -57,7 +57,7 @@ function Brand({ compact = false }: { compact?: boolean }) {
         </svg>
       </div>
       <div className={cn("leading-tight", compact && "sr-only")}>
-        <strong className="font-display block text-[21px] font-semibold text-white">Atlas</strong>
+        <strong className="font-display block text-[21px] font-semibold text-white">Messaj Construction</strong>
         <small className="block text-[9.5px] font-semibold tracking-[0.18em] text-[#8fb3c2] uppercase">
           {t("tagline")}
         </small>
@@ -128,8 +128,8 @@ function Footer({ role }: { role: Role }) {
   );
 }
 
-const SIDEBAR_KEY = "atlas.sidebar";
-const SIDEBAR_EVENT = "atlas-sidebar";
+const SIDEBAR_KEY = "messaj.sidebar";
+const SIDEBAR_EVENT = "messaj-sidebar";
 // The collapsed/expanded choice is remembered per browser. The server renders it expanded.
 function subscribe(onChange: () => void) {
   window.addEventListener("storage", onChange);

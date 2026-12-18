@@ -28,7 +28,7 @@ from app.models.requests import AuthToken, AuthTokenKind
 from app.modules.auth.mfa import verify_login
 from app.modules.crm.router import next_reference
 
-log = logging.getLogger("atlas.auth")
+log = logging.getLogger("messaj.auth")
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

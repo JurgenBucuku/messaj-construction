@@ -1,4 +1,4 @@
-export const THEME_KEY = "atlas_theme";
+export const THEME_KEY = "messaj_theme";
 
 /**
  * Inline script for <head>: applies the saved theme before first paint (no flash).

@@ -5,7 +5,7 @@
 Input is only what the upload sanitizer accepts (``assets.inspect_file``): a restricted SVG
 vocabulary (rect, line, polyline, polygon, circle, ellipse, path, text, groups, transforms)
 or a PNG/JPEG/WebP raster. The drawing is placed on an A3 page in its original proportions
-(uniform scaling, never stretched) under a header with ATLAS branding and the asset's
+(uniform scaling, never stretched) under a header with MESSAJ CONSTRUCTION branding and the asset's
 project / building / entrance / floor / unit, version and publication date.
 
 No scale or measurement is added. When the drawing is a staging illustration the page says
@@ -495,7 +495,7 @@ def _frame(
     ops = [
         "q 0.059 0.165 0.137 rg",
         f"{_f(MARGIN)} {_f(ph - MARGIN - 4)} 120 4 re f Q",
-        f"BT /F2 18 Tf 0.059 0.165 0.137 rg {_f(MARGIN)} {_f(ph - MARGIN - 26)} Td (ATLAS) Tj ET",
+        f"BT /F2 18 Tf 0.059 0.165 0.137 rg {_f(MARGIN)} {_f(ph - MARGIN - 26)} Td (MESSAJ CONSTRUCTION) Tj ET",
         f"BT /F2 12 Tf 0.141 0.188 0.180 rg {_f(MARGIN + 92)} {_f(ph - MARGIN - 26)} Td {_pdf_string(meta.title)} Tj ET",
     ]
     lines = meta.lines[:5] if meta.presentation_notice else meta.lines[:2]
@@ -578,7 +578,7 @@ def _document(
         else ""
     )
     info = add(
-        f"<< /Title {_pdf_string('ATLAS - ' + meta.title)} /Producer (ATLAS) /Creator (ATLAS)"
+        f"<< /Title {_pdf_string('MESSAJ CONSTRUCTION - ' + meta.title)} /Producer (MESSAJ CONSTRUCTION) /Creator (MESSAJ CONSTRUCTION)"
         f"{creation} >>".encode()
     )
     out = io.BytesIO()

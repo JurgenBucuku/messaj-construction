@@ -59,7 +59,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
     .toUpperCase();
 
   return (
-    <div className="atlas-shell grid min-h-screen grid-cols-[minmax(0,1fr)] overflow-x-clip lg:grid-cols-[auto_minmax(0,1fr)] print:block">
+    <div className="messaj-shell grid min-h-screen grid-cols-[minmax(0,1fr)] overflow-x-clip lg:grid-cols-[auto_minmax(0,1fr)] print:block">
       <SessionActivity remainingMs={me.session_remaining_ms} />
       <a
         href="#main"
@@ -68,7 +68,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
         {t("app.skip")}
       </a>
       <Sidebar role={role} />
-      <div className="atlas-content min-w-0 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 print:pb-0">
+      <div className="messaj-content min-w-0 pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 print:pb-0">
         <header className="no-print sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-border/80 bg-background/75 px-4 backdrop-blur-xl sm:px-7">
           <div className="flex min-w-0 items-center gap-3">
             <div className="hidden min-w-0 sm:block">

@@ -530,7 +530,7 @@ def apply(db: Session, company_id: uuid.UUID, plan: dict[str, Any]) -> uuid.UUID
 def template_rows(sample: bool) -> list[tuple[str, list[list[str]], list[int]]]:
     """Workbook sheets for the downloadable template (sample=True adds fictional records)."""
     intro = [
-        ["ATLAS — Inventory import template / Shablloni i importit të inventarit"],
+        ["MESSAJ CONSTRUCTION — Inventory import template / Shablloni i importit të inventarit"],
         ["# Fill one sheet per level: Projects → Buildings → Entrances → Floors → Units."],
         ["# Row 1 of each sheet holds the column names; rows starting with # are ignored."],
         [

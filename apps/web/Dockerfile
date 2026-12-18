@@ -14,10 +14,10 @@ RUN npm run build
 FROM node:22-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-RUN addgroup -S atlas && adduser -S atlas -G atlas
-COPY --from=build --chown=atlas:atlas /app/.next/standalone ./
-COPY --from=build --chown=atlas:atlas /app/.next/static ./.next/static
-COPY --from=build --chown=atlas:atlas /app/public ./public
-USER atlas
+RUN addgroup -S messaj && adduser -S messaj -G messaj
+COPY --from=build --chown=messaj:messaj /app/.next/standalone ./
+COPY --from=build --chown=messaj:messaj /app/.next/static ./.next/static
+COPY --from=build --chown=messaj:messaj /app/public ./public
+USER messaj
 EXPOSE 3000
 CMD ["node", "server.js"]

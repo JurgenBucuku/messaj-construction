@@ -39,7 +39,7 @@ def update_notice(db: Session, user: User, key: str) -> None:
         db,
         user,
         key,
-        "Atlas · Njoftim" if sq else "Atlas · Notification",
+        "Messaj Construction · Njoftim" if sq else "Messaj Construction · Notification",
         ("Hyni për të parë përditësimin: " if sq else "Sign in to view your update: ") + url,
     )
 
@@ -66,7 +66,7 @@ def deliver(db: Session) -> int:
         msg["From"] = s.mail_sender
         msg["To"] = address if s.mail_mode == "smtp" else "capture@example.invalid"
         msg["Subject"] = title
-        msg["Message-ID"] = f"<{row.id}@atlas.local>"
+        msg["Message-ID"] = f"<{row.id}@messaj.local>"
         msg.set_content(body)
         row.attempts += 1
         try:

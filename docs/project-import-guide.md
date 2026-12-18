@@ -62,7 +62,7 @@ Everything the workbook does can also be done one record at a time from the back
 - pick two or more **free** units of the same floor and entrance (available or blocked, never reserved, sold or in clearing), give the **new code** (the client's), typology, notes and a **reason**;
 - the new unit gets the **summed** net, gross and contract areas, **no price** (set it with the usual price change), status `AVAILABLE` (`BLOCKED` if a source was blocked);
 - the source units are **archived, never deleted**, and keep a link to the new unit (`merged_into_id`); the unit page shows "Merged into …" / "Merged from …" with links;
-- **floor plans:** every published floor plan of that floor that had polygons for the sources gets a **draft** (or the architect's open draft of the same file is used) where those polygons point to the new unit. Atlas accepts several polygons for one unit, so nothing is redrawn. The live plan stays published until the architect submits the draft and a publisher approves it; meanwhile the website hides the polygons of the archived units. Coverage no longer asks for archived units;
+- **floor plans:** every published floor plan of that floor that had polygons for the sources gets a **draft** (or the architect's open draft of the same file is used) where those polygons point to the new unit. Messaj Construction accepts several polygons for one unit, so nothing is redrawn. The live plan stays published until the architect submits the draft and a publisher approves it; meanwhile the website hides the polygons of the archived units. Coverage no longer asks for archived units;
 - **Split** (on the merged unit, structure page or unit page) undoes it while the merged unit is still free: it is archived, the original units come back and their polygons return to them in the draft. A merged source cannot be restored on its own (409); Split is the way back.
 
 Errors: fewer than two units `unit.merge_count` (422), different floor/entrance/currency `unit.merge_scope` (422), a unit in use `structure.unit_in_use` (409), a taken code `exists` (422). Everything (new unit, archives, plan drafts, audit `unit_merge` / `unit_unmerge`) commits in one transaction.
@@ -131,7 +131,7 @@ A project without published photos shows a neutral placeholder, in the ERP and o
 **Fastest: one floor at a time, no manifest.** Import Center → Assets → **Upload a floor from the album**:
 1. Choose the building, the floor and the plan: **Main plan**, or **+ Another plan of the same floor** with a code (e.g. `niveli-0-siper` for the upper level of a duplex). Each plan of a floor gets its own polygons; the unit plans are shared.
 2. Drop the floor plan (PDF, SVG or image) and the album pages: one PDF per apartment, or the whole album as one PDF (one page per apartment). File names do not matter.
-3. **Link and draw.** Each page is linked to the unit named in its own title ("PLANIMETRIA E AP. 30 … KATI +3" → the floor's unit 30); a file named after the unit code (`Q2-K3A30.pdf`) is linked by its name. A file that names no apartment is the floor plan. A page that names another floor is not linked (tick "also link pages that name another floor" when the album's floor numbers differ from Atlas's). Pages are saved as unit plans (whole page with photos) and the floor plan gets one polygon per unit from the album's key plan.
+3. **Link and draw.** Each page is linked to the unit named in its own title ("PLANIMETRIA E AP. 30 … KATI +3" → the floor's unit 30); a file named after the unit code (`Q2-K3A30.pdf`) is linked by its name. A file that names no apartment is the floor plan. A page that names another floor is not linked (tick "also link pages that name another floor" when the album's floor numbers differ from Messaj Construction's). Pages are saved as unit plans (whole page with photos) and the floor plan gets one polygon per unit from the album's key plan.
 4. Check the preview: the floor plan with its polygons (click one to open the editor), "N of N units linked", and the units without a polygon or without an album page by code.
 5. **Publish** publishes the floor plan (only when every unit has a polygon, as always) and the floor's draft unit plans in one step. A floor plan that replaces a published one asks for the alignment confirmation first.
 
@@ -198,7 +198,7 @@ In the editor, **Ctrl+C / Ctrl+V** copies the selected zone (or use **Duplicate 
 
 **Download floor plan (PDF)** and **Download plan (PDF)** serve the approved original PDF linked to the same floor or unit when one exists. Otherwise a vector PDF is generated from the approved SVG (or raster). The generated page is A3, keeps the original proportions and has:
 
-- a header with ATLAS branding, project / building / entrance / floor / unit, version and publication date;
+- a header with MESSAJ CONSTRUCTION branding, project / building / entrance / floor / unit, version and publication date;
 - "No verified scale";
 - "Staging illustration", for fictional drawings.
 

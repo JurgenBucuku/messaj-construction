@@ -10,7 +10,7 @@
 | Site Architect with a project grant | Read construction releases issued to that user and acknowledge the active version. |
 | Public visitor | Read approved public drawings and eligible original PDFs by exact version, plus generated marketing presentations. |
 
-Design request links follow unit authorization. The related sale reference requires sales read access and a match on the unit and customer. Financial values remain in the existing sales workflow. The customer-restricted document purpose is represented and fails closed for public download. Customer delivery rules require ATLAS confirmation.
+Design request links follow unit authorization. The related sale reference requires sales read access and a match on the unit and customer. Financial values remain in the existing sales workflow. The customer-restricted document purpose is represented and fails closed for public download. Customer delivery rules require MESSAJ CONSTRUCTION confirmation.
 
 Every permission is enforced by the API, on the endpoint and on the resource; the web interface only hides what a role cannot do. The source of truth is `apps/api/app/core/rbac.py`.
 

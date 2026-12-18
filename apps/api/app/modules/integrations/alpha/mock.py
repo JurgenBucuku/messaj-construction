@@ -2,7 +2,7 @@
 
 Never talks to Alpha. External ids are derived from the idempotency key (sha256), so the
 same outbox row always maps to the same mock document, across processes and restarts.
-Balances come from a ledger the caller passes in (built from Atlas data) with fictional,
+Balances come from a ledger the caller passes in (built from Messaj Construction data) with fictional,
 deterministic differences for some customers, so reconciliation screens can be exercised.
 Everything it returns is labelled MOCK.
 """

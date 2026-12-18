@@ -1,6 +1,6 @@
 # ADR 0013. Architectural views and release authorization
 
-ATLAS keeps one operational organization. A floor is a building-level inventory record. Entrance-specific drawings use the existing separate entrance association. The system keeps every existing inventory identifier and exposes a common drawing for a selected entrance only when its applicability was declared.
+MESSAJ CONSTRUCTION keeps one operational organization. A floor is a building-level inventory record. Entrance-specific drawings use the existing separate entrance association. The system keeps every existing inventory identifier and exposes a common drawing for a selected entrance only when its applicability was declared.
 
 The public drawing release and a document's purpose are separate. Publishing a technical attachment is an internal workflow event. A public attachment requires the public purpose, an independent publication decision and a link to the exact drawing asset version. Existing PDF assets with unspecified purpose are private. Public delivery checks the current release on every request, and generated PDFs use the approved drawing and public-safe metadata.
 

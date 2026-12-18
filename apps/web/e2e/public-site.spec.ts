@@ -25,7 +25,7 @@ type Asset = {
 
 async function token(request: APIRequestContext, role: string) {
   const r = await request.post(api + "/auth/login", {
-    form: { username: `${role}@atlas.demo`, password: "demo123" },
+    form: { username: `${role}@messaj.demo`, password: "demo123" },
   });
   expect(r.status()).toBe(200);
   return { Authorization: "Bearer " + (await r.json()).access_token };

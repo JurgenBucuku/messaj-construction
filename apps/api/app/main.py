@@ -39,7 +39,7 @@ def create_app() -> FastAPI:
     app = FastAPI(
         title=s.app_name,
         version="0.8.0",
-        description="Atlas Real Estate Management API (sq/en). "
+        description="Messaj Construction Management API (sq/en). "
         "Send `Accept-Language: sq|en` for localized messages.",
         openapi_url=f"{s.api_prefix}/openapi.json",
         docs_url="/docs",

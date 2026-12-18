@@ -3,7 +3,7 @@
 Called by the catalog's merge/unmerge inside their transaction (the caller commits). A published
 drawing stays live and unchanged: the retargeted regions go into an editable draft of the same
 file, which the architect checks and submits for review like any other polygon change.
-Atlas allows several regions per unit, so merging needs no geometric union: the regions of
+Messaj Construction allows several regions per unit, so merging needs no geometric union: the regions of
 the source units simply point at the merged unit.
 """
 

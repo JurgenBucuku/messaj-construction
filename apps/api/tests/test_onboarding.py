@@ -602,7 +602,7 @@ def test_floor_plan_pdf_explorer_and_draft_visibility(client: TestClient, db: Se
     for who in (agent, viewer):
         pdf = client.get(f"{API}/architecture/{pid}/pdf", headers=_h(who))
         assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
-        assert pdf.content.startswith(b"%PDF-") and b"/Title (ATLAS" in pdf.content
+        assert pdf.content.startswith(b"%PDF-") and b"/Title (MESSAJ CONSTRUCTION" in pdf.content
     public = client.get(f"{API}/public/architecture/{pid}/pdf")
     assert public.status_code == 200 and public.content.startswith(b"%PDF-")
     assert client.get(f"{API}/architecture/{pid}/pdf").status_code == 401

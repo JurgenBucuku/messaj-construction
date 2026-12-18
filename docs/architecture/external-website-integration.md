@@ -1,6 +1,6 @@
-# ATLAS official website integration contract
+# MESSAJ CONSTRUCTION official website integration contract
 
-Base path: `/api/v1`. The ERP's existing public Next.js site is the local demonstration and reference client. ATLAS can consume the public read interface server-to-server, or link to the explorer and Customer Portal. Embedding requires the official site's origin and frame policy to be reviewed.
+Base path: `/api/v1`. The ERP's existing public Next.js site is the local demonstration and reference client. MESSAJ CONSTRUCTION can consume the public read interface server-to-server, or link to the explorer and Customer Portal. Embedding requires the official site's origin and frame policy to be reviewed.
 
 | Capability | Method and path | Contract |
 |---|---|---|
@@ -38,4 +38,4 @@ Local integration configuration uses PUBLIC_SITE_ENABLED, PUBLIC_SHOW_PRICES, CO
 
 ## P01.3 privacy verification
 
-Browser and API tests confirm that a reservation changes the ERP status while public discovery and floor overlays keep the neutral inquiry representation. The calculator starts with a blank hypothetical amount when the price publication switches suppress the standard price. Public architectural responses contain approved identifiers, placement, dimensions, normalized coordinates and the illustrative marker. The geometry response filters historic polygon mappings that point outside their floor or contain non-coordinate data. Public artifact URLs enforce the scope of the published drawing. An original PDF must be separately approved and match the same project, building, entrance, floor and unit. Commerce endpoints require their respective customer or staff authorization. The official ATLAS website, origin and deployment configuration remain unverified.
+Browser and API tests confirm that a reservation changes the ERP status while public discovery and floor overlays keep the neutral inquiry representation. The calculator starts with a blank hypothetical amount when the price publication switches suppress the standard price. Public architectural responses contain approved identifiers, placement, dimensions, normalized coordinates and the illustrative marker. The geometry response filters historic polygon mappings that point outside their floor or contain non-coordinate data. Public artifact URLs enforce the scope of the published drawing. An original PDF must be separately approved and match the same project, building, entrance, floor and unit. Commerce endpoints require their respective customer or staff authorization. The official MESSAJ CONSTRUCTION website, origin and deployment configuration remain unverified.

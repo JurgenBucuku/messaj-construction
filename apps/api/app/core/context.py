@@ -14,7 +14,7 @@ class RequestContext:
     locale: str = "sq"
 
 
-_ctx: ContextVar[RequestContext] = ContextVar("atlas_request_ctx", default=RequestContext())  # noqa: B039 - frozen dataclass
+_ctx: ContextVar[RequestContext] = ContextVar("messaj_request_ctx", default=RequestContext())  # noqa: B039 - frozen dataclass
 
 
 def get_context() -> RequestContext:

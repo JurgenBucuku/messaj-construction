@@ -130,7 +130,7 @@ export default async function LandingPage({ params, searchParams }: PageProps<"/
       <section id="about" className="scroll-mt-20 bg-nav text-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_1.2fr]">
           <div>
-            <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#8fd8c6] uppercase">ATLAS</p>
+            <p className="text-[11px] font-extrabold tracking-[0.2em] text-[#8fd8c6] uppercase">MESSAJ CONSTRUCTION</p>
             <h2 className="font-display mt-2 text-4xl font-medium sm:text-5xl">{t("about.title")}</h2>
           </div>
           <div>

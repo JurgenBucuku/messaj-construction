@@ -55,7 +55,7 @@ The [implementation report](p04-implementation-report.md) records executed resul
 
 ## December 7 scope audit
 
-Require project and unit scope for reports and exports within the approved ATLAS organization, no reconstruction of forbidden public aggregates, no double allocation under concurrent release or merge, and one financial sale across final contracts. Test a timeout after a remote submission, restore a matched database/object snapshot and reconcile the signed opening balances.
+Require project and unit scope for reports and exports within the approved MESSAJ CONSTRUCTION organization, no reconstruction of forbidden public aggregates, no double allocation under concurrent release or merge, and one financial sale across final contracts. Test a timeout after a remote submission, restore a matched database/object snapshot and reconcile the signed opening balances.
 
 
 ## P01.2

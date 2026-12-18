@@ -541,7 +541,7 @@ def test_clearing_allocation_protection_and_settlement(db: Session) -> None:
     assert fc.summary.actual_bank == 0 and fc.summary.actual_cash == 0  # never a collection
 
 
-def test_clearing_reverse_direction_atlas_owes(db: Session) -> None:
+def test_clearing_reverse_direction_messaj_owes(db: Session) -> None:
     w = make_world(db)
     unit = _extra_unit(db, w, "X-8", area="100", price="80000")
     a = clearing.create_agreement(

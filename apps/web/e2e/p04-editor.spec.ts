@@ -12,12 +12,12 @@ test("drawing workspace previews SVG, preserves unsaved work and saves normalize
   request,
 }) => {
   const signIn = await request.post(`${api}/auth/login`, {
-    form: { username: "architect@atlas.demo", password: "demo123" },
+    form: { username: "architect@messaj.demo", password: "demo123" },
   });
   expect(signIn.status()).toBe(200);
   const { access_token } = await signIn.json();
   const headers = { Authorization: `Bearer ${access_token}` };
-  await page.context().addCookies([{ name: "atlas_token", value: access_token, url: web }]);
+  await page.context().addCookies([{ name: "messaj_token", value: access_token, url: web }]);
   const projects = await (await request.get(`${api}/projects`, { headers })).json();
   const project = projects.find((p: { code: string }) => p.code === "OBR");
   const units = await (await request.get(`${api}/units?project_id=${project.id}`, { headers })).json();

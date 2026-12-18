@@ -8,8 +8,8 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-dev --no-install-project
 
 COPY . .
-RUN uv sync --frozen --no-dev && useradd --create-home atlas
-USER atlas
+RUN uv sync --frozen --no-dev && useradd --create-home messaj
+USER messaj
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8000
 # Migrations run as a separate release step (see docs/architecture.md, CI/CD).

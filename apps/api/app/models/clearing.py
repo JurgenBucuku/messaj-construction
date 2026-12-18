@@ -1,13 +1,13 @@
 """Clearing / compensation agreements (FR-025).
 
-Atlas transfers property units to a partner (contractor, supplier) in exchange for works,
+Messaj Construction transfers property units to a partner (contractor, supplier) in exchange for works,
 materials or services. Compensation is recorded here, never as a cash/bank Receipt.
 
   property_value     = sum(ClearingUnit.agreed_value)
   compensation_value = sum(ClearingItem.agreed_value)
   difference         = property_value - compensation_value
-                       > 0: the partner owes Atlas the difference
-                       < 0: Atlas owes the partner the difference
+                       > 0: the partner owes Messaj Construction the difference
+                       < 0: Messaj Construction owes the partner the difference
 """
 
 import uuid

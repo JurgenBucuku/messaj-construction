@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 os.environ.setdefault("APP_ENV", "test")
 os.environ.setdefault("STORAGE_BACKEND", "memory")
 os.environ.setdefault(
-    "DATABASE_URL", "postgresql+psycopg://atlas:atlas@localhost:5433/atlas_test"
+    "DATABASE_URL", "postgresql+psycopg://messaj:messaj@localhost:5433/messaj_test"
 )
 
 from app.core.config import get_settings  # noqa: E402
@@ -29,10 +29,10 @@ def _authorize_test_database() -> None:
     if (
         settings.app_env != "test"
         or url.get_backend_name() != "postgresql"
-        or url.database != "atlas_test"
-        or os.getenv("ATLAS_DESTRUCTIVE_TEST_URL") != settings.database_url
+        or url.database != "messaj_test"
+        or os.getenv("MESSAJ_DESTRUCTIVE_TEST_URL") != settings.database_url
     ):
-        pytest.fail("Schema reset requires explicit authorization for a disposable atlas_test DB")
+        pytest.fail("Schema reset requires explicit authorization for a disposable messaj_test DB")
 
 
 def _db_available() -> bool:

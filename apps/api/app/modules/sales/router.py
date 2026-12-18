@@ -371,7 +371,7 @@ def _detail(db: Session, sale: Sale) -> SaleDetail:
             phone=customer.phone if customer else None,
         ),
         seller=PartyOut(
-            name=company.name if company else "Atlas",
+            name=company.name if company else "Messaj Construction",
             id_number=company.tax_id if company else None,
             address=None,
             email=None,

@@ -139,7 +139,7 @@ def export_configuration(project_id: uuid.UUID, db: Db, user: assets.Mapper) -> 
         configuration,
         headers={
             "Cache-Control": "private, no-store",
-            "Content-Disposition": "attachment; filename=atlas-architecture.json",
+            "Content-Disposition": "attachment; filename=messaj-architecture.json",
         },
     )
 

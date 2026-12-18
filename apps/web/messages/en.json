@@ -312,7 +312,7 @@
     "available": "Available units"
   },
   "app": {
-    "name": "Atlas",
+    "name": "Messaj Construction",
     "tagline": "Real Estate · Albania",
     "signOut": "Sign out",
     "language": "Language",
@@ -324,7 +324,7 @@
     "closeMenu": "Close menu",
     "menu": "Menu",
     "skip": "Skip to content",
-    "company": "Atlas Real Estate",
+    "company": "Messaj Construction",
     "portfolio": "Property portfolio · Albania",
     "viewSite": {
       "label": "View site",
@@ -387,7 +387,7 @@
   },
   "login": {
     "kicker": "Workspace",
-    "title": "Welcome to Atlas.",
+    "title": "Welcome to Messaj Construction.",
     "subtitle": "Projects, inventory, reservations, contracts and collections — in one secure, fully audited place.",
     "email": "Email",
     "password": "Password",
@@ -401,7 +401,7 @@
     "statProjects": "Active projects",
     "statWorkflows": "Core workflows",
     "statAudit": "Audit trail",
-    "footer": "© Atlas Real Estate",
+    "footer": "© Messaj Construction",
     "backToSite": "Back to the website"
   },
   "common": {
@@ -1164,7 +1164,7 @@
     "differenceRemaining": "Difference remaining",
     "differenceMethod": "Difference paid by",
     "partnerPays": "Partner pays the difference",
-    "atlasPays": "Atlas pays the difference",
+    "messajPays": "Messaj Construction pays the difference",
     "balanced": "Values are balanced",
     "create": "Create draft",
     "submit": "Submit for approval",
@@ -1301,7 +1301,7 @@
       "mapped": "Mapped",
       "external_code": "Alpha code",
       "last_synced_at": "Last synced",
-      "atlas_balance": "Atlas balance",
+      "messaj_balance": "Messaj Construction balance",
       "alpha_balance": "Alpha balance",
       "difference": "Difference",
       "status": "Status"
@@ -1337,12 +1337,12 @@
     "showAll": "Show all",
     "noLines": "No reconciliation lines.",
     "externalCode": "Alpha code",
-    "reference": "Atlas reference",
-    "atlasBalance": "Atlas balance",
+    "reference": "Messaj Construction reference",
+    "messajBalance": "Messaj Construction balance",
     "alphaBalance": "Alpha balance",
     "difference": "Difference",
     "lastSynced": "Last synced",
-    "mappingsHint": "Link each Atlas customer to its Alpha customer code.",
+    "mappingsHint": "Link each Messaj Construction customer to its Alpha customer code.",
     "noMappings": "No customers to map.",
     "setMapping": "Set Alpha code",
     "mappingClearHint": "Leave empty to remove the mapping.",
@@ -1421,7 +1421,7 @@
     "staffLogin": "Staff login",
     "dashboard": "Staff dashboard",
     "hero": {
-      "kicker": "Atlas · Project showcase",
+      "kicker": "Messaj Construction · Project showcase",
       "title": "Spaces to live. Projects to discover.",
       "body": "Explore residential developments, their locations and unit availability. From the building façade to the floor — every step in one visual experience.",
       "explore": "Explore projects",
@@ -1554,7 +1554,7 @@
     },
     "about": {
       "title": "About us",
-      "body": "Atlas presents its projects and sales services on one platform: from the first viewing to the final collection.",
+      "body": "Messaj Construction presents its projects and sales services on one platform: from the first viewing to the final collection.",
       "explore": {
         "title": "Explore",
         "body": "Browse projects, floors and apartments without an account."
@@ -1567,7 +1567,7 @@
         "title": "Close the deal",
         "body": "Our sales team handles reservation, contract and payment plan with you."
       },
-      "more": "More about ATLAS"
+      "more": "More about MESSAJ CONSTRUCTION"
     },
     "contact": {
       "title": "Talk to our sales team",
@@ -1577,8 +1577,8 @@
     "footer": "Real estate · Albania",
     "footerNote": "Forms only collect what is needed to answer your request.",
     "seo": {
-      "title": "Atlas — Residential projects and apartments",
-      "description": "Explore Atlas residential projects, find an apartment, compare units and request a visit."
+      "title": "Messaj Construction — Residential projects and apartments",
+      "description": "Explore Messaj Construction residential projects, find an apartment, compare units and request a visit."
     },
     "skip": "Skip to content",
     "menu": "Menu",
@@ -1693,7 +1693,7 @@
         "afternoon": "Afternoon",
         "evening": "Evening"
       },
-      "consent": "I agree that Atlas uses my contact details to answer this request."
+      "consent": "I agree that Messaj Construction uses my contact details to answer this request."
     },
     "compare": {
       "title": "Compare apartments",
@@ -1707,7 +1707,7 @@
       "title": "Talk to our sales team",
       "subtitle": "Ask a question or book a visit. We answer within one working day.",
       "phone": "+355 69 238 6456",
-      "email": "info@atlas.demo",
+      "email": "info@messaj.demo",
       "topic": "Topic",
       "kind": {
         "CONTACT": "Question",
@@ -1823,7 +1823,7 @@
     "password": "Password",
     "password2": "Repeat password",
     "passwordHint": "At least 8 characters.",
-    "consent": "I agree that Atlas processes my data to handle my requests.",
+    "consent": "I agree that Messaj Construction processes my data to handle my requests.",
     "createAccount": "Create account",
     "customerOnly": "Registration creates a customer account. Staff accounts are created by an administrator.",
     "registered": "Account created. Check your email to verify it.",
@@ -2452,7 +2452,7 @@
     },
     "album": {
       "title": "Link plans to units from the sales album",
-      "hint": "Each sales-album page has a key plan of the floor with every apartment (AP_01, AP_02 …). Atlas stretches it over the floor plan and draws one polygon per unit itself. The result is saved as a draft: check it in the editor and publish it.",
+      "hint": "Each sales-album page has a key plan of the floor with every apartment (AP_01, AP_02 …). Messaj Construction stretches it over the floor plan and draws one polygon per unit itself. The result is saved as a draft: check it in the editor and publish it.",
       "step1": "Upload the floor plans (PDF or SVG) and the album PDFs as unit plans: they are kept as images with photos, while the PDF stays behind them as the key-plan source. \"Mixed upload\" with a manifest links them to floor and unit.",
       "step2": "Press \"Generate polygons\": every draft floor plan gets its polygons from the album key plan.",
       "step3": "Check the floors in the editor (\"Open\") or publish the floors that cover every unit right away.",
@@ -2486,7 +2486,7 @@
     },
     "floorAlbum": {
       "title": "Upload a floor from the album",
-      "hint": "Choose the floor, drop the floor plan and the sales-album pages (one PDF per apartment or the whole album). Atlas recognises each page's apartment, keeps the page with its photos as the unit plan and draws the polygons on the floor plan. No manifest. Everything stays a draft until you press \"Publish\".",
+      "hint": "Choose the floor, drop the floor plan and the sales-album pages (one PDF per apartment or the whole album). Messaj Construction recognises each page's apartment, keeps the page with its photos as the unit plan and draws the polygons on the floor plan. No manifest. Everything stays a draft until you press \"Publish\".",
       "building": "Building",
       "floorPick": "Floor",
       "chooseFloor": "Choose the floor…",
@@ -2763,7 +2763,7 @@
     "mergedFromBanner": "This unit was created by merging other units.",
     "changeCodeShort": "Code",
     "changeCode": "Change the code of {code}",
-    "changeCodeHint": "To match the code Atlas registers (e.g. the studio Q2/BK1A1). Works in any status; documents already issued keep the old code. Unique in the building, recorded in the history.",
+    "changeCodeHint": "To match the code Messaj Construction registers (e.g. the studio Q2/BK1A1). Works in any status; documents already issued keep the old code. Unique in the building, recorded in the history.",
     "newCode": "New code"
   },
   "history": {

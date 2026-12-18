@@ -1,4 +1,4 @@
-# Atlas — guide for AI agents and new developers
+# Messaj Construction — guide for AI agents and new developers
 
 Bilingual (sq/en) ERP + CRM for a construction and real-estate developer: projects → buildings → floors → units, CRM, reservations, sales and contracts, collections, design/floor-plan requests, customer portal, public website, architectural studio, AlphaWeb accounting integration.
 
@@ -22,7 +22,7 @@ docker compose up -d --build        # everything: db, minio, api (migrates + see
 
 - **While someone is working in the app, do not rebuild containers** (a restart drops open editors and unsaved drawings). Use live reload instead: `docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build` (once), then code changes in `apps/web` and `apps/api/app` apply without a restart. Only dependency or migration changes need a rebuild. (The web container polls for changes, `next.config.ts` → `watchOptions`, because Docker on Windows sends no file events; a change to `next.config.ts` itself restarts `next dev` inside the container.)
 - Web http://localhost:3410 · API http://localhost:8410/docs · MinIO console http://localhost:9411
-- Login `admin@atlas.demo` / `demo123` (also `manager@`, `agent@`, `finance@`, `architect@`, `viewer@atlas.demo`)
+- Login `admin@messaj.demo` / `demo123` (also `manager@`, `agent@`, `finance@`, `architect@`, `viewer@messaj.demo`)
 - Native dev (no `make` on Windows): `docker compose up -d db minio minio-init`, then
   `cd apps/api; uv run python -m alembic upgrade head; uv run python -m app.seed; uv run uvicorn app.main:app --reload --port 8410`
   and `cd apps/web; npm run dev -- -p 3410`
@@ -34,7 +34,7 @@ cd apps/api; uv run ruff check .; uv run ruff format --check .; uv run mypy app;
 cd apps/web; npm run lint; npm run typecheck; npm test
 ```
 
-- DB tests reset the schema, so they refuse to run unless all of these hold: `APP_ENV=test`, `DATABASE_URL` points to a database named `atlas_test`, and `ATLAS_DESTRUCTIVE_TEST_URL` equals `DATABASE_URL` (see `apps/api/tests/conftest.py`). Without PostgreSQL they are skipped.
+- DB tests reset the schema, so they refuse to run unless all of these hold: `APP_ENV=test`, `DATABASE_URL` points to a database named `messaj_test`, and `MESSAJ_DESTRUCTIVE_TEST_URL` equals `DATABASE_URL` (see `apps/api/tests/conftest.py`). Without PostgreSQL they are skipped.
 - New migration: `cd apps/api; uv run alembic revision --autogenerate -m "..."`, then review the generated file. Naming: `YYYYMMDD_NNNN_topic.py` in `apps/api/migrations/versions/`.
 
 ## Code map

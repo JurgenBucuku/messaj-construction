@@ -2,7 +2,7 @@
 
 **Status:** accepted
 
-**Context.** ATLAS may deliver DWG/DXF sources. No converter has been licensed or verified with ATLAS's files. Reporting a conversion as successful without verification would be misleading, and could alter geometry.
+**Context.** MESSAJ CONSTRUCTION may deliver DWG/DXF sources. No converter has been licensed or verified with MESSAJ CONSTRUCTION's files. Reporting a conversion as successful without verification would be misleading, and could alter geometry.
 
 **Decision.**
 - DWG/DXF are accepted as source documents: signature-checked, scanned, and stored byte-for-byte in the `architecture-source/` namespace.
