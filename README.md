@@ -237,7 +237,6 @@ docker-compose.yml     db, minio, api, web (+ mailpit si profil)
 | Vendimet e dizajnit | [docs/adr/](docs/adr/) |
 | Kërkesat, backlog, user stories | [docs/requirements/](docs/requirements/), [docs/product-backlog.md](docs/product-backlog.md), [docs/user-stories.md](docs/user-stories.md) |
 | Import projekti, formatet e skedarëve, kontratat | [docs/project-import-guide.md](docs/project-import-guide.md), [docs/architectural-file-formats.md](docs/architectural-file-formats.md), [docs/contract-template-guide.md](docs/contract-template-guide.md) |
-| Udhëzime për agjentët AI dhe zhvilluesit e rinj | [CLAUDE.md](CLAUDE.md) |
 
 ## Statusi dhe kufizimet
 
