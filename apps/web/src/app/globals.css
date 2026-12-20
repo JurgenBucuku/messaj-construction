@@ -4,31 +4,31 @@
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 /*
- * Design tokens. Brand values come from the client's HTML prototype (Messaj Construction teal + navy).
+ * Design tokens. Brand values come from the client's HTML prototype (Messaj Construction logo: navy + orange).
  * Every component uses the semantic tokens below, so both themes stay in sync.
  * Chart/status hues are the validated categorical slots (CVD-checked for both surfaces).
  */
 :root {
   color-scheme: light;
-  --nav: #111f30;
-  --nav-2: #172b3c;
-  --teal: #087f73;
-  --teal-dark: #05685e;
+  --nav: #16233f;
+  --nav-2: #1e2e4f;
+  --teal: #d95a00;
+  --teal-dark: #b94b00;
 
-  --background: #f4f6f7;
-  --foreground: #172a38;
+  --background: #f5f6f9;
+  --foreground: #1b2a4a;
   --card: #ffffff;
   --card-foreground: var(--foreground);
   --elevated: #ffffff;
   --primary: var(--teal);
   --primary-hover: var(--teal-dark);
   --primary-foreground: #ffffff;
-  --secondary: #e9f7f2;
-  --secondary-foreground: #04695e;
-  --muted: #eef2f4;
-  --muted-foreground: #586a77;
-  --accent: #e9f7f2;
-  --accent-foreground: #04695e;
+  --secondary: #fff1e6;
+  --secondary-foreground: #9a3f00;
+  --muted: #eceff5;
+  --muted-foreground: #566079;
+  --accent: #fff1e6;
+  --accent-foreground: #9a3f00;
   --destructive: #b4413a;
   --destructive-soft: #fdeceb;
   --warning: #9a6200;
@@ -37,9 +37,9 @@
   --success-soft: #e4f6ee;
   --info: #22609f;
   --info-soft: #e7f0fb;
-  --border: #e1e8ec;
-  --input: #d3dde2;
-  --ring: #0a8f80;
+  --border: #e1e5ee;
+  --input: #d3d9e6;
+  --ring: #f26a00;
   --shadow: 0 1px 2px rgb(16 36 51 / 0.06), 0 8px 24px rgb(16 36 51 / 0.05);
 
   /* Validated status/series slots (light surface) */
@@ -57,18 +57,18 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #0a131b;
-  --foreground: #e4edf2;
-  --card: #111e29;
-  --elevated: #162532;
-  --primary: #0b8d7f;
-  --primary-hover: #0aa090;
-  --secondary: #12302d;
-  --secondary-foreground: #78e6d3;
-  --muted: #172633;
-  --muted-foreground: #9aadb9;
-  --accent: #12302d;
-  --accent-foreground: #78e6d3;
+  --background: #0b1325;
+  --foreground: #e6ecf7;
+  --card: #121c33;
+  --elevated: #18253f;
+  --primary: #e8640a;
+  --primary-hover: #ff7a1f;
+  --secondary: #3a2412;
+  --secondary-foreground: #ffb27a;
+  --muted: #172139;
+  --muted-foreground: #9fb0c9;
+  --accent: #3a2412;
+  --accent-foreground: #ffb27a;
   --destructive: #f08c86;
   --destructive-soft: #3a1b1d;
   --warning: #f0c46f;
@@ -77,9 +77,9 @@
   --success-soft: #0f3328;
   --info: #92bcf0;
   --info-soft: #142842;
-  --border: #22323e;
-  --input: #2c3e4b;
-  --ring: #5fe0cb;
+  --border: #24304a;
+  --input: #2f3d5a;
+  --ring: #ff9a4d;
   --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 26px rgb(0 0 0 / 0.25);
 
   --status-available: #199e70;

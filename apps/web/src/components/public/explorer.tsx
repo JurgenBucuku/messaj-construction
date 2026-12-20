@@ -330,7 +330,7 @@ export function Drawing({
                       ? `url(#${gradient})`
                       : style.color
                     : on
-                      ? "#0f766e" // selected / highlighted unit: brand teal on the paper
+                      ? "#d95a00" // selected / highlighted unit: brand orange on the paper
                       : ((colors ? STATUS_COLORS[targets[id].status ?? ""] : null) ?? "#64748b");
                   return (
                     <polygon

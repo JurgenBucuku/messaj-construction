@@ -41,9 +41,9 @@ export default async function ContractPage({ params }: PageProps<"/[locale]/sale
         lang={cl}
         className="mx-auto w-full max-w-[820px] rounded-lg border border-border bg-white p-10 text-[#1b2a35] shadow-card sm:p-14 print:border-0 print:p-0 print:shadow-none"
       >
-        <header className="flex items-start justify-between border-b-2 border-[#087f73] pb-6">
+        <header className="flex items-start justify-between border-b-2 border-[#d95a00] pb-6">
           <div>
-            <p className="font-display flex items-center gap-3 text-3xl font-semibold text-[#087f73]">
+            <p className="font-display flex items-center gap-3 text-3xl font-semibold text-[#d95a00]">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src="/brand/mark.png" alt="" className="size-12" />
               Messaj Construction
@@ -64,14 +64,14 @@ export default async function ContractPage({ params }: PageProps<"/[locale]/sale
 
         <section className="mt-8 grid gap-6 text-[14px] leading-relaxed sm:grid-cols-2">
           <div>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#087f73] uppercase">
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#d95a00] uppercase">
               {t("seller")}
             </h2>
             <p className="mt-1 font-semibold">{s.seller.name}</p>
             <p>NIPT: {s.seller.id_number}</p>
           </div>
           <div>
-            <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#087f73] uppercase">{t("buyer")}</h2>
+            <h2 className="text-[11px] font-bold tracking-[0.14em] text-[#d95a00] uppercase">{t("buyer")}</h2>
             <p className="mt-1 font-semibold">{s.customer.name}</p>
             <p>
               {t("idNumber")}: {s.customer.id_number ?? "________________"}

@@ -1,12 +1,14 @@
-# Photo credits (staging / demo only)
+# Demo images (staging only)
 
-The three project photos are real photographs from Wikimedia Commons, used only as demo
-material. They do not show Messaj Construction projects.
+All images are illustrative renders supplied by the project owner (not real Messaj Construction
+projects). Each is used as a building facade or gallery image in the seeded demo projects.
 
-| File | Source | Author | Licence |
-|---|---|---|---|
-| obr.webp | "Cluster of New Apartment Buildings and a Tower in Prospect Heights, Brooklyn, New York City (MV-NYC-0087).jpg" | Mavencostseg | CC BY 4.0 |
-| gpk.webp | "DSC 9824 A sunlit city street with a tall modern apartment tower ….jpg" | PattayaPatrol | CC BY-SA 4.0 |
-| ctg.webp | "Curved modern apartment building with glass stairwell tower.jpg" | Wiki.cullin | CC0 |
-| obr-2.webp | "DC modern apartment at dusk.jpg" | Kurt Kaiser | CC0 |
-| gpk-2.webp | "Apartment building- modern tower.jpg" | Mia Gaitanidis | CC BY-SA 4.0 |
+| File | Content |
+|---|---|
+| obr.webp | Brick apartment building (render) |
+| obr-2.webp | Glass/louvre mixed-use block (render) |
+| ctg.webp | Corner apartment building with balconies (render) |
+| gpk.webp | Hillside villa, wood and steel (render) |
+| gpk-3d.webp, gpk-elevations.webp | Same villa: 3D model and front/side elevations |
+| gpk-2.webp | Single-storey villa with pool (render) |
+| gpk-2-3d.webp, gpk-2-plan.webp | Same villa: 3D model, elevation and floor plan |

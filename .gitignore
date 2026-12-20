@@ -28,3 +28,10 @@ apps/web/test-results/
 
 
 infra/dev-tunnel/.public-url.txt
+
+# Stray test screenshots and editor backups
+apps/web/undefined/
+*.bak
+
+# Local Claude Code settings (per machine)
+.claude/settings.local.json

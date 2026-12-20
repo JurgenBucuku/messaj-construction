@@ -17,8 +17,6 @@
   - The name and caption can be changed while the picture is published; no new version is needed.
   - The studio has no form for them yet.
   - **Dusk and night:** upload another Gallery picture with the same view key and lighting Dusk or Night. These pictures never appear in the project gallery and cannot be a cover.
-- **Rezidence Family Qerret** has five places, from renders not used anywhere else: Promenade (B_19), Terrace (A_6), Main entrance (A_4), Palm avenue (A_2), Park corner (B_18).
-  - Their dusk and night pictures were made from the day renders (new sky, lit windows, street lamps). Real dusk/night renders can replace them later.
 
 ### Removed
 - **The aerial view** (top-down and low-angle tours with building outlines) and its building outlines on gallery pictures. Its pictures were archived.
@@ -57,7 +55,7 @@
   - needs no floor zones, because it uses those of the day render;
   - does not replace the day render.
 
-  Migration `0021` adds `architectural_assets.lighting`. Rezidence Family Qerret has dusk and night pictures for Objekti A (`B_15`) and Objekti B (`B_13`).
+  Migration `0021` adds `architectural_assets.lighting`.
 - **Floor plan over the facade:** **Floor plan** in the floor panel opens the plan in the explorer, without leaving the page:
   - The camera moves in on the floor and blurs the facade. The plan is cropped to the units, so the paper margins and title block are hidden.
   - It is shown as a navy **Blueprint** with a grid (or the **Original** drawing), revealed by a gold scan line. The units then light up from left to right.
@@ -79,7 +77,7 @@ Client request of 16.12.2026 ("Kërkesa për programuesen").
 - **Split shown on the schedule itself:** the sale's installment plan and the Collections lists (overdue, today, this month, upcoming) show the amount under **Bank** or **Cash** (Clearing when present) with a totals row: bank, cash and grand total (Collections also totals paid and balance). Cancelled installments do not count. Before, only the Forecast tab split bank and cash.
 
 ### Fixed
-- **Polygons from the sales-album key plan now land on the walls.** "Link and draw" / "Propose from album" used to stretch the key plan over the whole drawing box of the floor plan, which also holds ramps, pergolas and outside stairs: on the Qerret duplex floor every unit was shifted by up to 15 % of the plan and neighbours overlapped, so the editor refused to save. The key plan is now moved and scaled (separately in x and y) until its dividing lines lie on the plan's long wall lines, searched inside the drawing; on the duplex floor the result is within 0.5 % of a hand-drawn mapping, with no overlaps. Also: a flat whose cell is drawn with separate dividing lines (no closed outline of its own, e.g. AP_06 and AP_07 of the duplex floor) is now found from the line network around its label. Works for SVG and raster floor plans; a plan with no clear walls keeps the old whole-drawing fit. Still a proposal: check the polygons before publishing.
+- **Polygons from the sales-album key plan now land on the walls.** "Link and draw" / "Propose from album" used to stretch the key plan over the whole drawing box of the floor plan, which also holds ramps, pergolas and outside stairs: on a duplex floor every unit was shifted by up to 15 % of the plan and neighbours overlapped, so the editor refused to save. The key plan is now moved and scaled (separately in x and y) until its dividing lines lie on the plan's long wall lines, searched inside the drawing; on the duplex floor the result is within 0.5 % of a hand-drawn mapping, with no overlaps. Also: a flat whose cell is drawn with separate dividing lines (no closed outline of its own, e.g. AP_06 and AP_07 of the duplex floor) is now found from the line network around its label. Works for SVG and raster floor plans; a plan with no clear walls keeps the old whole-drawing fit. Still a proposal: check the polygons before publishing.
 
 ### Changed
 - **No demo text on the public website:** the footer notice no longer says the data is fictional ("Availability and prices may change and are not an offer."), and the login page no longer shows the demo project's name and date over the picture. The demo login accounts are still listed on the login page.
@@ -91,14 +89,6 @@ Client request of 16.12.2026 ("Kërkesa për programuesen").
 
 ### Data (local database, not code)
 These were applied once on the development database with a script that goes through the services, so every change is in the audit log with a reason. They are not a migration.
-- **Building B ground floors published:** the floor plans of Kati përdhe' and Kati përdhe'' and their 20 album pages were loaded through the album import API, with 10 of 10 polygons on each floor. On Kati përdhe' the automatic fit had taken the garden line instead of the veranda edge, so its polygons were stretched vertically onto the flats before publishing.
-- **Building A duplex floor, upper level:** `Q2__KATI 0''` was added to the duplex floor (level 0) as a second plan view, `niveli-0-siper`, mapped from the album (28 of 28) and published. On the public site a floor whose plan views are levels (`default` + `niveli-…`) names its buttons like the drawings, "Kati përdhe'" and "Kati përdhe''", as in building B.
-- **Qerret, buildings A and B** (client inventory of 16.12.2026):
-  - Building `Q2` became **A** ("Objekti A") and `Q1` became **B** ("Objekti B").
-  - Floors 6' and 6'' are now **Kati 6** and **Kati 7** in both buildings.
-  - Codes in A: `Q2/K6BA*` became `Q2/K7A*`.
-  - Codes in B: `Q1/K{n}A*` became `Q2/BK{n}A*`. The two ground floors were `Q2/BK0A*` (0') and `Q2/BK0BA*` (0''); on 17 December, at Messaj Construction's request, they became `Q2/N1BK0A*` (0') and `Q2/N2BK0A*` (0''), 20 units, no deals, audited.
-  - The 20 hotel units `Q2/HK*`, which repeated floors 1–2 of B, are archived.
 - **Real contact details on the website (17 December):** the contact page shows +355 69 238 6456 and info@messaj.demo as call/mail links. The fictional office address and the "demo data" notes on the contact page and in the footer are gone. The same phone and email are saved in the website content (draft and published), so the footer, home and About pages show them too.
 - **Demo projects off the website:** CTG, OBR and GPK are unpublished. They stay in the back-office because they hold demo sales. The fictional homepage texts and contact details were cleared.
 

@@ -38,7 +38,7 @@ DEMO_PROJECTS = [
         ["A", "B"],
         5,
     ),
-    ("GPK", "Green Park", "Tirana · Liqeni i Thatë", 41.312, 19.818, "Q2 2028", ["A"], 7),
+    ("GPK", "Green Park", "Tirana · Liqeni i Thatë", 41.312, 19.818, "Q2 2028", ["A"], 2),
     ("CTG", "City Gardens", "Durrës · Plazh", 41.300, 19.470, "Q1 2027", ["A", "B"], 4),
 ]
 TYPOLOGIES = [("1+1", 58), ("2+1", 86), ("2+1", 92), ("3+1", 124)]
@@ -468,7 +468,7 @@ def seed_v8(db: Session) -> None:
                         f"unit-{n}",
                     )
             if code in ("OBR", "GPK"):
-                floors = 6 if code == "OBR" else 5
+                floors = 6 if code == "OBR" else 1
                 b2 = Building(
                     project_id=project.id,
                     code="B2",
@@ -1068,40 +1068,85 @@ def seed_portal(db: Session) -> None:
 # Real photographs used as the facade of the first building of each demo project. The quad is the
 # building face in photo pixels: (top-left, top-right, bottom-right, bottom-left). Floor bands are
 # interpolated between the left and right edges, so they are approximate (illustrative).
-PHOTO_FACADES: dict[str, list[tuple[str, list[tuple[float, float]], tuple[int, int]]]] = {
+Polyline = list[tuple[float, float]]
+# (file, roofline, groundline, cut fractions top->bottom, image size). The floor boundaries are the
+# roofline and groundline blended at the given fractions (0 = roof, 1 = ground), so each floor
+# polygon spans the whole visible facade, corner included. Fractions are read off the pictures.
+PHOTO_FACADES: dict[str, list[tuple[str, Polyline, Polyline, list[float] | None, tuple[int, int]]]] = {
     "OBR": [
-        ("obr.webp", [(240, 570), (578, 570), (520, 1100), (135, 1120)], (1920, 1280)),
-        ("obr-2.webp", [(10, 200), (1270, 480), (1285, 1090), (10, 1090)], (2212, 1659)),
+        (
+            "obr.webp",
+            [(172, 128), (410, 105), (478, 75), (578, 57), (765, 205)],
+            [(175, 515), (410, 515), (478, 515), (578, 505), (765, 492)],
+            [0, 0.144, 0.288, 0.432, 0.576, 0.72, 1],
+            (900, 600),
+        ),
+        (
+            "obr-2.webp",
+            [(190, 285), (405, 127), (605, 295)],
+            [(190, 540), (405, 565), (605, 545)],
+            [0, 0.103, 0.207, 0.31, 0.413, 0.517, 0.62, 1],
+            (1000, 671),
+        ),
     ],
     "GPK": [
-        ("gpk.webp", [(541, 40), (1070, 40), (1072, 790), (537, 790)], (1920, 1280)),
-        ("gpk-2.webp", [(975, 250), (1770, 250), (1770, 1026), (975, 1026)], (1920, 1026)),
+        (
+            "gpk.webp",
+            [(175, 100), (825, 150)],
+            [(175, 412), (825, 420)],
+            [0, 0.58, 1],
+            (1000, 596),
+        ),
+        ("gpk-2.webp", [(75, 262), (835, 282)], [(85, 410), (835, 395)], None, (1000, 585)),
     ],
-    "CTG": [("ctg.webp", [(100, 900), (1100, 880), (1100, 1536), (0, 1536)], (2048, 1536))],
+    "CTG": [
+        (
+            "ctg.webp",
+            [(125, 232), (565, 57), (950, 255)],
+            [(125, 492), (565, 498), (950, 492)],
+            [0, 0.256, 0.426, 0.601, 0.771, 1],
+            (1080, 608),
+        )
+    ],
 }
 
 
-def _photo_bands(
-    quad: list[tuple[float, float]], levels: list[int], size: tuple[int, int]
-) -> dict[int, list[list[float]]]:
-    """One polygon per floor level (lowest level at the bottom of the quad)."""
-    (tlx, tly), (trx, try_), (brx, bry), (blx, bly) = quad
-    n = max(len(levels), 1)
+# Extra drawings (3D model, elevations, plan) shown in the project gallery after the cover render.
+EXTRA_GALLERY: dict[str, list[str]] = {
+    "GPK": ["gpk-2.webp", "gpk-3d.webp", "gpk-elevations.webp", "gpk-2-3d.webp", "gpk-2-plan.webp"],
+}
 
-    def at(t: float) -> tuple[list[float], list[float]]:  # t: 0 = top, 1 = bottom
-        return (
-            [round(tlx + (blx - tlx) * t, 1), round(tly + (bly - tly) * t, 1)],
-            [round(trx + (brx - trx) * t, 1), round(try_ + (bry - try_) * t, 1)],
-        )
+
+def _at(line: Polyline, x: float) -> float:
+    for (x0, y0), (x1, y1) in zip(line, line[1:], strict=False):
+        if x0 <= x <= x1:
+            return y0 + (y1 - y0) * ((x - x0) / (x1 - x0) if x1 != x0 else 0)
+    return line[0][1] if x < line[0][0] else line[-1][1]
+
+
+def _photo_bands(
+    roof: Polyline,
+    ground: Polyline,
+    cuts: list[float] | None,
+    levels: list[int],
+    size: tuple[int, int],
+) -> dict[int, list[list[float]]]:
+    """One polygon per floor level (highest level at the roof), spanning the whole facade."""
+    n = max(len(levels), 1)
+    if cuts is None or len(cuts) != n + 1:
+        cuts = [i / n for i in range(n + 1)]
+    xs = sorted({x for x, _ in roof} | {x for x, _ in ground})
+
+    def boundary(f: float) -> Polyline:
+        return [(x, _at(roof, x) + (_at(ground, x) - _at(roof, x)) * f) for x in xs]
+
+    def norm(x: float, y: float) -> list[float]:
+        return [round(min(max(x / size[0], 0.0), 1.0), 4), round(min(max(y / size[1], 0.0), 1.0), 4)]
 
     out: dict[int, list[list[float]]] = {}
-    for i, lv in enumerate(levels):  # i = 0 is the lowest floor
-        top_l, top_r = at((n - i - 1) / n)
-        bot_l, bot_r = at((n - i) / n)
-        out[lv] = [
-            [round(min(max(x / size[0], 0.0), 1.0), 4), round(min(max(y / size[1], 0.0), 1.0), 4)]
-            for x, y in (top_l, top_r, bot_r, bot_l)
-        ]
+    for i, lv in enumerate(sorted(levels, reverse=True)):  # i = 0 is the top floor
+        top, bottom = boundary(cuts[i]), boundary(cuts[i + 1])
+        out[lv] = [norm(x, y) for x, y in top] + [norm(x, y) for x, y in reversed(bottom)]
     return out
 
 
@@ -1197,6 +1242,9 @@ def seed_architecture(db: Session) -> None:
                     review_status="PUBLISHED",
                     position=position,
                     polygons=polygons or {},
+                    regions={k: {"target_id": k, "points": v} for k, v in polygons.items()}
+                    if polygons
+                    else None,
                     common_entrances=kind in (MediaKind.RENDER, MediaKind.FLOOR_PLAN_SVG),
                     illustrative=True,
                 )
@@ -1224,6 +1272,17 @@ def seed_architecture(db: Session) -> None:
                     f"{project.code}-render.webp",
                 )
                 pos = 1
+            for extra_name in EXTRA_GALLERY.get(project.code, []):
+                extra = photos / extra_name
+                if extra.exists():
+                    add(
+                        buildings[0],
+                        MediaKind.GALLERY,
+                        extra.read_bytes(),
+                        f"{project.code}-{extra.stem}.webp",
+                        position=pos,
+                    )
+                    pos += 1
             for i, kind in enumerate(("exterior", "courtyard", "interior")):
                 svg, _w, _h = art.gallery(kind, pal, first_levels, variant)
                 add(
@@ -1251,7 +1310,7 @@ def seed_architecture(db: Session) -> None:
                         f"{project.code}-{b.code}-facade.webp",
                         polygons={
                             str(by_level[lv].id): pts
-                            for lv, pts in _photo_bands(spec[idx][1], levels, spec[idx][2]).items()
+                            for lv, pts in _photo_bands(spec[idx][1], spec[idx][2], spec[idx][3], levels, spec[idx][4]).items()
                         },
                     )
                 else:
